@@ -8,7 +8,7 @@ export const enPagesA = {
     lead: "An industrial raw-material supplier based in Douala–Yassa, Cameroon.",
     whoTitle: "The company",
     whoBody:
-      "NSIC SARL — NDJONYKO AND SON INDUSTRIAL COMPANY SARL — is a Cameroonian industrial supply company. We specialise in the sourcing and supply of raw materials and inputs used by manufacturers, processors and water utilities.",
+      "NSIC SARL — NDJONYKO AND SON INDUSTRIAL COMPANY SARL — is a Cameroonian industrial supply company. We specialise in the sourcing and supply of raw materials used by manufacturers, processors and water utilities.",
     whoBody2:
       "Our registered office is in Douala–Yassa. Our catalogue covers food and beverage ingredients, cosmetic and detergent raw materials, water-treatment chemicals, solvents and industrial packaging.",
     identityTitle: "Company identity",
@@ -76,6 +76,8 @@ export const enPagesA = {
     backToCategory: "Back to category",
     quoteForProduct: "Request a quotation for this product",
     groupsInCategory: "Product groups",
+    groupLabel: "Product group",
+    entriesCount: "Catalogue entries: {count}",
   },
 
   industries: {

@@ -72,7 +72,7 @@ export const frPagesB: Pick<Dictionary, "services" | "quality" | "partnerships">
       "Si vous fabriquez, importez ou distribuez dans les secteurs que nous servons, le plus rapide est de parler de vos besoins.",
     offersTitle: "Qui nous souhaitons entendre",
     offers: [
-      { title: "Industriels et producteurs", body: "Recherchent une source locale de matières premières ou d'intrants." },
+      { title: "Industriels et producteurs", body: "Recherchent une source locale de matières premières." },
       { title: "Importateurs et distributeurs", body: "Souhaitent un interlocuteur camerounais pour leur gamme." },
       { title: "Agents commerciaux", body: "Représentent un producteur et veulent une couverture au Cameroun." },
       { title: "Acheteurs industriels", body: "Ont besoin d'un fournisseur attitré pour des besoins récurrents." },

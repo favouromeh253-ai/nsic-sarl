@@ -50,14 +50,14 @@ export const frCore: Pick<Dictionary, "meta" | "nav" | "common" | "home"> = {
   home: {
     eyebrow: "Matières premières industrielles · Cameroun",
     title: "Votre partenaire en approvisionnement de matières premières.",
-    lead: "NDJONYKO AND SON INDUSTRIAL COMPANY SARL approvisionne les industriels camerounais en matières premières et intrants : ingrédients agroalimentaires, produits de traitement des eaux, solvants et emballages.",
+    lead: "NDJONYKO AND SON INDUSTRIAL COMPANY SARL approvisionne les industriels camerounais en matières premières : ingrédients agroalimentaires, produits de traitement des eaux, solvants et emballages.",
     primaryCta: "Demander un devis",
     secondaryCta: "Voir nos produits",
     heroFootnote: "Douala–Yassa, Cameroun · RCCM RC/YAE/2020/B/2108",
     introEyebrow: "Qui nous sommes",
     introTitle: "Un fournisseur camerounais au service de votre production",
     introBody:
-      "NSIC SARL est une société d'approvisionnement industriel établie à Douala–Yassa. Notre métier est simple : sourcer les matières premières et les intrants dont votre usine a besoin, répondre précisément à vos demandes et tenir la relation commerciale dans la durée.",
+      "NSIC SARL est une société d'approvisionnement industriel établie à Douala–Yassa. Notre métier est simple : sourcer les matières premières dont votre usine a besoin, répondre précisément à vos demandes et tenir la relation commerciale dans la durée.",
     introBody2:
       "Le catalogue est organisé comme raisonne une équipe achats : par industrie, puis par fonction dans le procédé.",
     introLink: "En savoir plus sur NSIC",

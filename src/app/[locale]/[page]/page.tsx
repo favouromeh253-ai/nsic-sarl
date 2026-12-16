@@ -30,6 +30,9 @@ export function generateStaticParams() {
   return params;
 }
 
+// Public pages pick up catalogue edits from the database within a minute.
+export const revalidate = 60;
+
 export async function generateMetadata({
   params,
 }: {

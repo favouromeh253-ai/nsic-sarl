@@ -52,14 +52,14 @@ export const enCore = {
   home: {
     eyebrow: "Industrial raw materials · Cameroon",
     title: "Building Bridges, Growing Opportunities.",
-    lead: "NDJONYKO AND SON INDUSTRIAL COMPANY SARL supplies industrial raw materials and inputs to manufacturers across Cameroon — from food and beverage ingredients to water-treatment chemicals, solvents and packaging.",
+    lead: "NDJONYKO AND SON INDUSTRIAL COMPANY SARL supplies industrial raw materials to manufacturers across Cameroon — food and beverage ingredients, water-treatment chemicals, solvents and packaging.",
     primaryCta: "Request a quotation",
     secondaryCta: "See what we supply",
     heroFootnote: "Douala–Yassa, Cameroon · RCCM RC/YAE/2020/B/2108",
     introEyebrow: "Who we are",
     introTitle: "A Cameroonian supplier built around your production line",
     introBody:
-      "NSIC SARL is an industrial supply company based in Douala–Yassa. Our work is straightforward: source the raw materials and inputs your plant needs, answer your enquiries precisely, and keep the commercial relationship dependable.",
+      "NSIC SARL is an industrial supply company based in Douala–Yassa. Our work is straightforward: source the raw materials your plant needs, answer your enquiries precisely, and keep the commercial relationship dependable.",
     introBody2:
       "The catalogue is organised the way a procurement team thinks — by industry, then by function within the process.",
     introLink: "More about NSIC",

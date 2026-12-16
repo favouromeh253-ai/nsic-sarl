@@ -1,8 +1,8 @@
-import { site, type Locale } from "@/lib/site";
+import type { Locale } from "@/lib/site";
 import { href, categoryHref } from "@/i18n/routing";
 import type { Dictionary } from "@/i18n";
-import { allProducts, catalogueStats, packagingLine } from "@/lib/catalogue-query";
-import { catalogue } from "@/lib/catalogue";
+import { packagingLine } from "@/lib/catalogue-query";
+import { flattenCatalogue, loadCatalogue } from "@/lib/catalogue-source";
 import { CatalogueBrowser, type BrowserProduct } from "@/components/catalogue-browser";
 import { PageHeader, Section, Eyebrow, GoldRule } from "@/components/layout-primitives";
 import Link from "next/link";
@@ -10,17 +10,26 @@ import { ArrowRight } from "@/components/ui/button";
 
 /**
  * Products index: page header, a searchable grid of every entry, then the
- * category cards with their group structure.
+ * category cards with their group structure. Reads the published catalogue
+ * from the database, so admin edits appear here.
  */
-export function ProductsPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const browserProducts: BrowserProduct[] = allProducts.map((entry) => ({
+export async function ProductsPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const catalogue = await loadCatalogue();
+  const entries = flattenCatalogue(catalogue);
+  const stats = {
+    categories: catalogue.length,
+    groups: catalogue.reduce((total, category) => total + category.groups.length, 0),
+    products: entries.length,
+  };
+
+  const browserProducts: BrowserProduct[] = entries.map((entry) => ({
     id: entry.id,
     name: entry.product.name,
     categorySlug: entry.category.slug,
     categoryName: entry.category.name[locale],
     groupName: entry.group.name,
     productSlug: entry.id.split("/")[1] ?? "",
-    packaging: packagingLine(entry.product),
+    packaging: packagingLine(entry.product, locale),
   }));
 
   const categories = catalogue.map((category) => ({
@@ -98,9 +107,9 @@ export function ProductsPage({ locale, dict }: { locale: Locale; dict: Dictionar
             <ArrowRight />
           </Link>
           <p className="mt-8 text-[0.75rem] tracking-[0.1em] text-content-inverse-muted/70 uppercase">
-            {catalogueStats.categories} {dict.products.categoryLabel} ·{" "}
-            {catalogueStats.groups} {dict.common.groups} ·{" "}
-            {catalogueStats.products} {dict.common.products}
+            {stats.categories} {dict.products.categoryLabel} ·{" "}
+            {stats.groups} {dict.common.groups} ·{" "}
+            {stats.products} {dict.common.products}
           </p>
         </div>
       </Section>

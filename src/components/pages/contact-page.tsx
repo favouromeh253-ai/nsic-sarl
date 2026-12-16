@@ -1,13 +1,35 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { site, telHref, whatsappHref } from "@/lib/site";
 import { href } from "@/i18n/routing";
-import { interpolate } from "@/i18n";
 import type { Locale } from "@/lib/site";
 import type { Dictionary } from "@/i18n";
 import { PageHeader, Section, Eyebrow } from "@/components/layout-primitives";
 import { ArrowRight } from "@/components/ui/button";
+import { MessageForm, type FieldSpec } from "@/components/message-form";
+import { EnquiryStatus } from "@/components/enquiry-status";
 
+/**
+ * Contact page.
+ *
+ * The message form posts to the site's own endpoint: the enquiry is stored in
+ * the database and the confirmation shows only after the server accepts it.
+ */
 export function ContactPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const fields: FieldSpec[] = [
+    { name: "fullName", label: dict.quote.stepName, type: "text", required: true },
+    { name: "email", label: dict.quote.stepEmail, type: "email", required: true },
+    { name: "phone", label: dict.quote.stepPhone, type: "tel" },
+    { name: "subject", label: dict.contact.formSubject, type: "text", wide: true },
+    {
+      name: "message",
+      label: dict.contact.formMessage,
+      type: "textarea",
+      required: true,
+      wide: true,
+    },
+  ];
+
   return (
     <>
       <PageHeader
@@ -19,10 +41,16 @@ export function ContactPage({ locale, dict }: { locale: Locale; dict: Dictionary
       <Section tone="light">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
-            <ul className="grid gap-px border border-border bg-border divide-y">
+            <ul className="grid grid-cols-1 divide-y divide-border border-y border-border">
               {site.contact.phones.map((phone) => (
-                <li key={phone} className="flex items-center gap-4 border-b border-border py-5 text-[0.9375rem] sm:p-6 last:border-b-0">
-                  <a href={telHref(phone)} className="block text-content underline underline-offset-2 hover:text-action">
+                <li
+                  key={phone}
+                  className="flex items-center gap-4 py-5 text-[0.9375rem]"
+                >
+                  <a
+                    href={telHref(phone)}
+                    className="block text-content underline underline-offset-2 hover:text-action"
+                  >
                     {phone}
                   </a>
                   <span className="ml-auto shrink-0 text-xs text-content-muted">
@@ -30,7 +58,7 @@ export function ContactPage({ locale, dict }: { locale: Locale; dict: Dictionary
                   </span>
                 </li>
               ))}
-              <li className="flex items-center gap-4 border-t border-border py-5 text-[0.9375rem] sm:p-6">
+              <li className="flex items-center gap-4 py-5 text-[0.9375rem]">
                 <a
                   href={whatsappHref()}
                   rel="noopener noreferrer"
@@ -40,7 +68,7 @@ export function ContactPage({ locale, dict }: { locale: Locale; dict: Dictionary
                   {dict.common.whatsapp} · {site.contact.whatsapp}
                 </a>
               </li>
-              <li className="flex items-center gap-4 border-t border-border py-5 text-[0.9375rem] sm:p-6">
+              <li className="flex items-center gap-4 py-5 text-[0.9375rem]">
                 <a
                   href={`mailto:${site.contact.email}`}
                   className="block text-content underline underline-offset-2 hover:text-action"
@@ -50,79 +78,50 @@ export function ContactPage({ locale, dict }: { locale: Locale; dict: Dictionary
               </li>
             </ul>
 
-            <div className="mt-8 border border-border rounded-md bg-surface-raised p-6 sm:p-8">
-              <p className="font-display text-base font-semibold text-content">{dict.contact.locationTitle}</p>
-              <p className="mt-2 text-content-muted">{dict.contact.locationValue}</p>
-              <p className="mt-2 text-[0.875rem] text-content-muted/90">{dict.contact.locationTitle}</p>
-            </div>
+            <dl className="mt-8 border border-border bg-surface-raised p-6 sm:p-8">
+              <div>
+                <dt className="font-display text-base font-semibold text-content">
+                  {dict.contact.locationTitle}
+                </dt>
+                <dd className="mt-2 text-content-muted">{dict.contact.locationValue}</dd>
+              </div>
+              <div className="mt-6 border-t border-border pt-5">
+                <dt className="font-display text-base font-semibold text-content">
+                  {dict.contact.hoursTitle}
+                </dt>
+                <dd className="mt-2 text-[0.9375rem] text-content-muted">
+                  {dict.contact.hoursBody}
+                </dd>
+              </div>
+            </dl>
+
+            <Link
+              href={href("quote", locale)}
+              className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-action underline decoration-border-strong decoration-1 underline-offset-[6px] transition-colors hover:text-action-hover hover:decoration-accent"
+            >
+              {dict.common.requestQuote}
+              <ArrowRight />
+            </Link>
           </div>
 
           <div>
-            <h2 className="text-heading-3">{dict.contact.formTitle}</h2>
-            <p className="mt-3 text-content-muted">{dict.contact.formNote}</p>
-            <form
-              action={href("contact", locale)}
-              method="POST"
-              className="mt-6 grid gap-5"
-              noValidate
-            >
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="name" className="text-[0.8125rem] font-semibold text-content">
-                    {dict.quote.stepName}
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    className="min-h-11 w-full border border-border-strong bg-surface-raised px-3 text-[0.9375rem] text-content focus:border-action"
-                    required
-                  />
-                  <span className="text-[0.6875rem] text-content-muted">required</span>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="email" className="text-[0.8125rem] font-semibold text-content">
-                    {dict.quote.stepEmail}
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    className="min-h-11 w-full border border-border-strong bg-surface-raised px-3 text-[0.9375rem] text-content focus:border-action"
-                    required
-                  />
-                  <span className="text-[0.6875rem] text-content-muted">required</span>
-                </div>
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="subject" className="text-[0.8125rem] font-semibold text-content">
-                  {dict.contact.formSubject}
-                </label>
-                <input
-                  id="subject"
-                  type="text"
-                  className="min-h-11 w-full border border-border-strong bg-surface-raised px-3 text-[0.9375rem] text-content focus:border-action"
-                />
-                <span className="text-[0.6875rem] text-content-muted">{dict.form.optional}</span>
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="message" className="text-[0.8125rem] font-semibold text-content">
-                  {dict.contact.formMessage}
-                </label>
-                <textarea
-                  id="message"
-                  rows={6}
-                  className="min-h-[10rem] w-full border border-border-strong bg-surface-raised px-3 py-2 text-[0.9375rem] text-content focus:border-action"
-                  required
-                ></textarea>
-                <span className="text-[0.6875rem] text-content-muted">required</span>
-              </div>
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center gap-2 bg-action text-action-content hover:bg-action-hover font-display font-semibold tracking-[0.01em] px-6 py-4 min-h-12"
-              >
-                {dict.common.requestQuote}
-                <ArrowRight />
-              </button>
-            </form>
+            <Eyebrow>{dict.contact.formTitle}</Eyebrow>
+            <p className="mt-3 max-w-xl text-content-muted">{dict.contact.formNote}</p>
+            <div className="mt-6">
+              <Suspense fallback={null}>
+                <EnquiryStatus locale={locale} />
+              </Suspense>
+              <MessageForm
+                prefix="contact"
+                dict={dict}
+                fields={fields}
+                kind="contact"
+                locale={locale}
+                returnTo={href("contact", locale)}
+                submitLabel={dict.contact.formTitle}
+                note={dict.contact.formNote}
+              />
+            </div>
           </div>
         </div>
       </Section>

@@ -1,8 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { site, whatsappHref } from "@/lib/site";
+import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n";
+
+/**
+ * Public enquiry form: a real POST to /api/enquiries. The server validates,
+ * stores the row and redirects back with a reference. Client-side validation is
+ * a convenience only; no success state appears until the server accepts.
+ */
 
 export type FieldSpec = {
   readonly name: string;
@@ -19,11 +24,7 @@ function validate(fields: readonly FieldSpec[], values: Record<string, string>) 
     const value = values[field.name]?.trim() ?? "";
     if (field.required && !value) {
       errors[field.name] = "required";
-    } else if (
-      field.type === "email" &&
-      value &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-    ) {
+    } else if (field.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
       errors[field.name] = "email";
     }
   }
@@ -34,88 +35,104 @@ export function MessageForm({
   prefix,
   dict,
   fields,
-  subject,
+  kind,
+  locale,
+  returnTo,
   submitLabel,
-  sentTitle,
-  sentBody,
-  editLabel,
   note,
+  prefillFromQuery = false,
 }: {
   prefix: string;
   dict: Dictionary;
   fields: readonly FieldSpec[];
-  subject: string;
+  kind: "contact" | "quotation";
+  locale: "en" | "fr";
+  returnTo: string;
   submitLabel: string;
-  sentTitle: string;
-  sentBody: string;
-  editLabel: string;
   note: string;
+  /** Pre-fill a field from `?<fieldName>=…` (used by the product pages). */
+  prefillFromQuery?: boolean;
 }) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [prepared, setPrepared] = useState<string | null>(null);
+  const [attempted, setAttempted] = useState(false);
+  const prefillDone = useRef(false);
+  const errorCount = Object.keys(errors).length;
 
-  const body = useMemo(() => {
-    const lines = fields
-      .map((field) => ({ field, value: values[field.name]?.trim() ?? "" }))
-      .filter(({ value }) => value.length > 0)
-      .map(({ field, value }) => `${field.label}: ${value}`);
-    return `${subject}\n\n${lines.join("\n")}\n`;
-  }, [fields, subject, values]);
+  useEffect(() => {
+    if (!prefillFromQuery || prefillDone.current) return;
+    prefillDone.current = true;
 
-  const mailHref = `mailto:${site.contact.email}?subject=${encodeURIComponent(
-    subject,
-  )}&body=${encodeURIComponent(body)}`;
-  const waHref = `${whatsappHref()}?text=${encodeURIComponent(body)}`;
+    const params = new URLSearchParams(window.location.search);
+    setValues((prev) => {
+      let next: Record<string, string> | null = null;
+      for (const field of fields) {
+        const incoming = params.get(field.name)?.trim().slice(0, 300);
+        if (!incoming || prev[field.name]) continue;
+        next ??= { ...prev };
+        next[field.name] = incoming;
+      }
+      return next ?? prev;
+    });
+  }, [fields, prefillFromQuery]);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+    setAttempted(true);
     const nextErrors = validate(fields, values);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) setPrepared(body);
+    // Only block the native POST when the client finds a problem; otherwise the
+    // server remains the authority.
+    if (Object.keys(nextErrors).length > 0) event.preventDefault();
   }
-
-  if (prepared) {
-    return (
-      <div className="border border-border-strong bg-surface-raised p-6 sm:p-8">
-        <h3 className="font-display text-lg font-semibold text-content">{sentTitle}</h3>
-        <p className="mt-2 text-[0.9375rem] text-content-muted">{sentBody}</p>
-        <pre className="mt-5 max-h-64 overflow-auto border border-border bg-surface p-4 text-[0.8125rem] whitespace-pre-wrap text-content">
-          {prepared}
-        </pre>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={mailHref}
-            className="inline-flex items-center gap-2 bg-action px-5 py-3 font-display text-[0.9375rem] font-semibold text-action-content hover:bg-action-hover"
-          >
-            {dict.contact.sendEmail}
-          </a>
-          <a
-            href={waHref}
-            rel="noopener noreferrer"
-            target="_blank"
-            className="inline-flex items-center gap-2 border border-border-strong px-5 py-3 font-display text-[0.9375rem] font-semibold text-content hover:bg-cream-50"
-          >
-            {dict.contact.sendWhatsapp}
-          </a>
-          <button
-            type="button"
-            onClick={() => setPrepared(null)}
-            className="px-4 py-3 text-[0.875rem] text-content-muted underline underline-offset-2 hover:text-action"
-          >
-            {editLabel}
-          </button>
-        </div>
-      </div>
-    );
-  }
-
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-5" noValidate>
+    <form
+      id="enquiry-form"
+      method="post"
+      action="/api/enquiries"
+      onSubmit={handleSubmit}
+      className="grid gap-5"
+    >
+      <input type="hidden" name="kind" value={kind} />
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="returnTo" value={returnTo} />
+
+      {/* Honeypot: invisible to people, tempting to bots. */}
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor={`${prefix}-website`}>Website</label>
+        <input
+          id={`${prefix}-website`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
+      {attempted && errorCount > 0 ? (
+        <p
+          role="alert"
+          className="border border-danger/40 bg-danger/5 px-4 py-3 text-[0.875rem] text-danger"
+        >
+          {dict.form.errorSummary}
+        </p>
+      ) : null}
+
       <div className="grid gap-5 sm:grid-cols-2">
         {fields.map((field) => {
           const id = `${prefix}-${field.name}`;
+          const errorId = `${id}-error`;
+          const shared = {
+            id,
+            name: field.name,
+            value: values[field.name] ?? "",
+            placeholder: field.placeholder,
+            onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+              setValues((prev) => ({ ...prev, [field.name]: event.target.value })),
+            "aria-invalid": errors[field.name] ? true : undefined,
+            "aria-describedby": errors[field.name] ? errorId : undefined,
+          } as const;
+
           return (
             <div
               key={field.name}
@@ -124,35 +141,23 @@ export function MessageForm({
               <label htmlFor={id} className="text-[0.8125rem] font-semibold text-content">
                 {field.label}
               </label>
+
               {field.type === "textarea" ? (
                 <textarea
-                  id={id}
-                  name={field.name}
+                  {...shared}
                   rows={5}
-                  value={values[field.name] ?? ""}
-                  placeholder={field.placeholder}
-                  onChange={(event) =>
-                    setValues((prev) => ({ ...prev, [field.name]: event.target.value }))
-                  }
-                  aria-invalid={errors[field.name] ? true : undefined}
                   className="border border-border-strong bg-surface-raised px-3 py-2 text-[0.9375rem] text-content focus:border-action"
                 />
               ) : (
                 <input
-                  id={id}
-                  name={field.name}
+                  {...shared}
                   type={field.type}
-                  value={values[field.name] ?? ""}
-                  placeholder={field.placeholder}
-                  onChange={(event) =>
-                    setValues((prev) => ({ ...prev, [field.name]: event.target.value }))
-                  }
-                  aria-invalid={errors[field.name] ? true : undefined}
                   className="min-h-11 border border-border-strong bg-surface-raised px-3 text-[0.9375rem] text-content focus:border-action"
                 />
               )}
+
               {errors[field.name] ? (
-                <span role="alert" className="text-[0.75rem] text-danger">
+                <span id={errorId} role="alert" className="text-[0.75rem] text-danger">
                   {errors[field.name] === "email"
                     ? dict.form.errorEmail
                     : dict.form.errorRequired}
@@ -162,14 +167,15 @@ export function MessageForm({
           );
         })}
       </div>
+
       <button
         type="submit"
-        className="inline-flex items-center justify-center gap-2 bg-action px-6 py-4 font-display font-semibold text-action-content transition-colors hover:bg-action-hover"
+        className="inline-flex min-h-12 items-center justify-center gap-2 bg-action px-6 py-4 font-display font-semibold text-action-content transition-colors hover:bg-action-hover"
       >
         {submitLabel}
       </button>
+
       <p className="text-[0.8125rem] text-content-muted">{note}</p>
     </form>
   );
 }
-

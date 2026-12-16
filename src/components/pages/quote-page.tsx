@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { site, telHref, whatsappHref } from "@/lib/site";
 import { href } from "@/i18n/routing";
 import type { Locale } from "@/lib/site";
@@ -6,12 +7,13 @@ import type { Dictionary } from "@/i18n";
 import { PageHeader, Section } from "@/components/layout-primitives";
 import { ArrowRight } from "@/components/ui/button";
 import { MessageForm, type FieldSpec } from "@/components/message-form";
+import { EnquiryStatus } from "@/components/enquiry-status";
 
 /** Quotation request. The form prepares a message; it never sends one itself. */
 export function QuotePage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const fields: FieldSpec[] = [
     {
-      name: "product",
+      name: "productInterest",
       label: dict.quote.stepProduct,
       type: "text",
       required: true,
@@ -25,17 +27,17 @@ export function QuotePage({ locale, dict }: { locale: Locale; dict: Dictionary }
       placeholder: dict.quote.stepQuantityHint,
     },
     {
-      name: "packaging",
+      name: "packagingPreference",
       label: dict.quote.stepPackaging,
       type: "text",
       placeholder: dict.quote.stepPackagingHint,
     },
     { name: "company", label: dict.quote.stepCompany, type: "text" },
-    { name: "name", label: dict.quote.stepName, type: "text", required: true },
+    { name: "fullName", label: dict.quote.stepName, type: "text", required: true },
     { name: "email", label: dict.quote.stepEmail, type: "email", required: true },
     { name: "phone", label: dict.quote.stepPhone, type: "tel" },
     {
-      name: "notes",
+      name: "message",
       label: dict.quote.stepNotes,
       type: "textarea",
       placeholder: dict.quote.stepNotesHint,
@@ -49,16 +51,20 @@ export function QuotePage({ locale, dict }: { locale: Locale; dict: Dictionary }
 
       <Section tone="light">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <Suspense fallback={null}>
+            <EnquiryStatus locale={locale} />
+          </Suspense>
+
           <MessageForm
             prefix="quote"
             dict={dict}
             fields={fields}
-            subject={`${dict.quote.subjectLabel} — ${site.shortName}`}
+            kind="quotation"
+            locale={locale}
+            returnTo={href("quote", locale)}
             submitLabel={dict.quote.submit}
-            sentTitle={dict.quote.sentTitle}
-            sentBody={dict.quote.sentBody}
-            editLabel={dict.contact.edit}
             note={dict.quote.note}
+            prefillFromQuery
           />
 
           <aside className="self-start border border-border bg-surface-raised p-6 sm:p-8">

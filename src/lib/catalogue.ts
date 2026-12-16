@@ -21,6 +21,11 @@ export type Product = {
   readonly name: string;
   /** Packaging form, when the source states it for this row. */
   readonly packaging?: string;
+  /**
+   * English packaging wording, where the client has confirmed one.
+   * Falls back to `packaging` so an untranslated row is never blank.
+   */
+  readonly packagingEn?: string;
   /** Net quantity per packaging unit, when the source states it. */
   readonly unit?: string;
 };
@@ -65,13 +70,26 @@ export const catalogue: readonly ProductCategory[] = [
       {
         name: "Conservateurs",
         products: [
-          { name: "Benzoate" },
+          // Packaging confirmed by the client (Edwige, via the project lead).
+          {
+            name: "Benzoate",
+            packaging: "Sac de 25 kg et 50 kg",
+            packagingEn: "Bag of 25 kg and 50 kg",
+          },
           { name: "Potassium Sorbate", packaging: "carton" },
         ],
       },
       {
         name: "Épaississants & stabilisants",
-        products: [{ name: "Xanthan Gum" }, { name: "CMC" }, { name: "Amidon de maïs" }],
+        products: [
+          { name: "Xanthan Gum", packaging: "Sac de 25 kg", packagingEn: "Bag of 25 kg" },
+          {
+            name: "CMC",
+            packaging: "Sac de 20 kg et 25 kg",
+            packagingEn: "Bag of 20 kg and 25 kg",
+          },
+          { name: "Amidon de maïs", packaging: "Sac de 25 kg", packagingEn: "Bag of 25 kg" },
+        ],
       },
       {
         name: "Colorants",

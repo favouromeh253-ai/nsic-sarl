@@ -56,6 +56,12 @@ function pickLocale(request: NextRequest): string {
 export function proxy(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
 
+  // The administrative dashboard is deliberately outside the public locale
+  // space (it is not translated content) and must not be rewritten.
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return NextResponse.next();
+  }
+
   // Already prefixed with a supported locale: let the route render.
   const hasLocale = SUPPORTED.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),

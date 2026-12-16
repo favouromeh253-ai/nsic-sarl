@@ -8,7 +8,7 @@ export const frPagesA: Pick<Dictionary, "about" | "products" | "industries"> = {
     lead: "Un fournisseur de matières premières industrielles établi à Douala–Yassa, au Cameroun.",
     whoTitle: "La société",
     whoBody:
-      "NSIC SARL — NDJONYKO AND SON INDUSTRIAL COMPANY SARL — est une société camerounaise d'approvisionnement industriel. Nous sommes spécialisés dans le sourcing et la fourniture de matières premières et d'intrants utilisés par les industriels, les transformateurs et les régies des eaux.",
+      "NSIC SARL — NDJONYKO AND SON INDUSTRIAL COMPANY SARL — est une société camerounaise d'approvisionnement industriel. Nous sommes spécialisés dans le sourcing et la fourniture de matières premières utilisées par les industriels, les transformateurs et les régies des eaux.",
     whoBody2:
       "Notre siège est à Douala–Yassa. Notre catalogue couvre les ingrédients agroalimentaires, les matières premières pour la cosmétique et la détergence, les produits de traitement des eaux, les solvants et les emballages industriels.",
     identityTitle: "Identité de l'entreprise",
@@ -78,6 +78,8 @@ export const frPagesA: Pick<Dictionary, "about" | "products" | "industries"> = {
     backToCategory: "Retour à la catégorie",
     quoteForProduct: "Demander un devis pour ce produit",
     groupsInCategory: "Groupes de produits",
+    groupLabel: "Groupe de produits",
+    entriesCount: "Entrées au catalogue : {count}",
   },
 
   industries: {

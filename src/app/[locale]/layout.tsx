@@ -6,6 +6,7 @@ import { getDictionary } from "@/i18n/index";
 import "../globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/structured-data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -61,6 +62,8 @@ export default async function LocaleLayout({
         <a href="#main" className="skip-link">
           {dict.nav.skipToContent}
         </a>
+        <OrganizationJsonLd />
+        <WebSiteJsonLd />
         <Nav locale={typedLocale} dict={dict} />
         <main id="main">{children}</main>
         <Footer locale={typedLocale} dict={dict} />

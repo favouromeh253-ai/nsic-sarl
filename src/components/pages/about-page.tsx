@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { href } from "@/i18n/routing";
-import { interpolate } from "@/i18n";
 import type { Locale } from "@/lib/site";
 import type { Dictionary } from "@/i18n";
 import { ArrowRight } from "@/components/ui/button";

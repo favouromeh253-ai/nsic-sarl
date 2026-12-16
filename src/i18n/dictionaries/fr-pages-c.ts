@@ -68,7 +68,7 @@ export const frPagesC: Pick<
 
   footer: {
     about:
-      "Matières premières et intrants industriels pour les industriels, transformateurs et régies de distribution d'eau au Cameroun.",
+      "Matières premières industrielles pour les industriels, transformateurs et régies de distribution d'eau au Cameroun.",
     exploreTitle: "Explorer",
     contactTitle: "Contact",
     legalTitle: "Société",

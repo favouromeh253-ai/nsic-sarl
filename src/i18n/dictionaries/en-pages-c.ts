@@ -63,7 +63,7 @@ export const enPagesC = {
 
   footer: {
     about:
-      "Industrial raw materials and inputs for manufacturers, processors and utilities in Cameroon.",
+      "Industrial raw materials for manufacturers, processors and utilities in Cameroon.",
     exploreTitle: "Explore",
     contactTitle: "Contact",
     legalTitle: "Company",

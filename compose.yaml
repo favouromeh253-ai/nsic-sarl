@@ -1,0 +1,27 @@
+# Local development database for NSIC SARL.
+#
+#   docker compose up -d db
+#   cp .env.example .env.local   # set DATABASE_URL=postgresql://nsic:nsic@localhost:5432/nsic
+#   npm run db:migrate && npm run db:seed
+#
+# Production uses a hosted Postgres (Neon / Supabase free tier) through the
+# same DATABASE_URL variable — this file is development only.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nsic
+      POSTGRES_PASSWORD: nsic
+      POSTGRES_DB: nsic
+    ports:
+      - "5432:5432"
+    volumes:
+      - nsic_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nsic -d nsic"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  nsic_db_data:

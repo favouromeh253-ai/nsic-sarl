@@ -103,8 +103,14 @@ export const catalogueStats = {
   products: allProducts.length,
 } as const;
 
-/** Display helper: packaging and unit, or nothing when the source is silent. */
-export function packagingLine(product: Product): string | null {
-  const parts = [product.packaging, product.unit].filter(Boolean);
+/**
+ * Display helper: packaging and unit in the visitor's language, or nothing when
+ * the source is silent. A client-confirmed English wording is used on English
+ * pages; otherwise the French source wording is shown rather than a guess.
+ */
+export function packagingLine(product: Product, locale: Locale): string | null {
+  const packaging =
+    locale === "en" ? (product.packagingEn ?? product.packaging) : product.packaging;
+  const parts = [packaging, product.unit].filter(Boolean);
   return parts.length ? parts.join(" · ") : null;
 }

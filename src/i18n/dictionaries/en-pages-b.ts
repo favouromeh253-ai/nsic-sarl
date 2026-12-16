@@ -72,7 +72,7 @@ export const enPagesB = {
       "If you manufacture, import or distribute in the sectors we serve, the fastest way to start is a conversation about what you need.",
     offersTitle: "Who we would like to hear from",
     offers: [
-      { title: "Manufacturers & producers", body: "Seek a local source for raw materials or inputs." },
+      { title: "Manufacturers & producers", body: "Seek a local source for raw materials." },
       { title: "Importers & distributors", body: "Want a Cameroonian counterpart for their product range." },
       { title: "Trade agents", body: "Represent a producer and want coverage in Cameroon." },
       { title: "Industrial buyers", body: "Need a standing supplier for recurring requirements." },
