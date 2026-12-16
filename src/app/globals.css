@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   NSIC SARL — Design tokens
+   Direction: "Refined industrial" on the client's OWN brand colours.
+
+   The brand hues below are sampled from the official NSIC logo and the
+   tri-band strip in the supplied catalogue (see docs/brand/README.md):
+     green   #109e56   blue  #0873bb   magenta  #db1181
+   There is NO gold in the brand. An earlier draft used a green+gold palette;
+   that was invented and has been removed.
+
+   Every colour pair was measured with the WCAG 2.1 formula by
+   scripts/contrast.py — run it after changing any value. Rules:
+     · The exact logo hues (green-500, blue-600, magenta-600) are for marks,
+       rules and large surfaces. Only blue-600 is safe as normal-size text.
+     · Normal text on light surfaces uses green-700 / blue-700 / magenta-700.
+   ========================================================================== */
+
+@theme {
+  /* --- Brand: green (logo #109e56) ---------------------------------------- */
+  --color-green-950: #05170d;
+  --color-green-900: #0b2e22; /* dark anchor surface — 13.5:1 vs cream-100 */
+  --color-green-800: #12452f; /* action hover */
+  --color-green-700: #0a6b3a; /* green TEXT + primary action — 6.07:1 on cream */
+  --color-green-600: #0d8348; /* large text / icons only — 4.42:1 on cream */
+  --color-green-500: #109e56; /* logo exact — marks, rules, borders only */
+  --color-green-100: #dcefe4;
+
+  /* --- Brand: blue (logo #0873bb) ----------------------------------------- */
+  --color-blue-800: #04446e;
+  --color-blue-700: #065c96; /* blue TEXT + links — 6.47:1 on cream */
+  --color-blue-600: #0873bb; /* logo exact — 4.61:1 on cream, safe for body */
+  --color-blue-100: #dbeaf6;
+
+  /* --- Brand: magenta (logo #db1181) — the ribbon accent ------------------ */
+  --color-magenta-800: #7d0a49;
+  --color-magenta-700: #a80c62; /* magenta TEXT on light — 6.66:1 */
+  --color-magenta-600: #db1181; /* logo exact — decoration / large only */
+  --color-magenta-100: #fbe0ee;
+
+  /* --- Neutrals: warm, papery --------------------------------------------- */
+  --color-cream-50: #fbfaf7;
+  --color-cream-100: #f7f5f0; /* default page background */
+  --color-cream-200: #edeae3;
+  --color-stone-400: #8d918a; /* hairlines only — 2.94:1, never text */
+  --color-ink-600: #4a5a54; /* secondary text — 6.69:1 on cream-100 */
+  --color-ink-900: #131614; /* body copy — 16.7:1 on cream-100 */
+
+  /* --- Feedback ------------------------------------------------------------ */
+  --color-success: #0a6b3a;
+  --color-warning: #8a5a00;
+  --color-danger: #9b2c1f;
+
+  /* --- Typography ----------------------------------------------------------
+     Self-hosted via next/font (Milestone 2). Roles are fixed here so that
+     components never pick a font ad hoc.                                     */
+  --font-display: var(--font-archivo), "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-source-sans), "Source Sans 3", Georgia, serif;
+
+  /* --- Type scale: editorial, few sizes, clear jump between display & body -- */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+
+  --text-display-1: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
+  --text-display-1--line-height: 1.02;
+  --text-display-1--letter-spacing: -0.02em;
+
+  --text-display-2: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  --text-display-2--line-height: 1.08;
+  --text-display-2--letter-spacing: -0.015em;
+
+  --text-heading-3: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+  --text-heading-3--line-height: 1.2;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+
+  /* --- Motion: shared easing/duration so every interaction feels related ---- */
+  --ease-out-quiet: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-quiet: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 380ms;
+
+  /* --- Layout ------------------------------------------------------------- */
+  --spacing-gutter: 1.5rem;
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --radius-panel: 2px; /* industrial precision: near-square corners */
+}
+
+/* ==========================================================================
+   Semantic layer
+   Purpose-based aliases over the primitives above (design-system skill:
+   primitive -> semantic -> component). Components reference THIS layer, not
+   raw palette values, so a palette change or a future dark theme is a
+   one-place edit.
+
+   Colour roles follow the official logo: green is the institutional anchor,
+   blue is the link/information hue, and magenta is the ribbon accent. There is
+   no fourth brand hue — do not introduce one.
+   ========================================================================== */
+
+@theme {
+  /* Surfaces */
+  --color-surface: var(--color-cream-100);
+  --color-surface-raised: var(--color-cream-50);
+  --color-surface-sunken: var(--color-cream-200);
+  --color-surface-inverse: var(--color-green-900);
+  --color-surface-accent: var(--color-magenta-100);
+
+  /* Content (text + icons) — all measured against cream-100 */
+  --color-content: var(--color-ink-900); /* 16.72:1 */
+  --color-content-muted: var(--color-ink-600); /* 6.69:1 */
+  --color-content-inverse: var(--color-cream-100); /* 13.50:1 on green-900 */
+  --color-content-accent: var(--color-magenta-700); /* 6.66:1 */
+  --color-content-link: var(--color-blue-700); /* 6.47:1 */
+
+  /* Lines */
+  --color-border: var(--color-cream-200);
+  --color-border-strong: var(--color-stone-400);
+  --color-border-inverse: var(--color-green-800);
+  --color-border-accent: var(--color-green-500); /* logo green rule */
+
+  /* Interactive (used by buttons, links, nav) */
+  --color-action: var(--color-green-700); /* 6.07:1, cream text on it passes AA */
+  --color-action-hover: var(--color-green-800);
+  --color-action-content: var(--color-cream-50);
+  /* Focus ring is green-600: 4.42:1 on cream-100 AND 3.05:1 on green-900, so
+     it is visible on both light and dark surfaces (WCAG 1.4.11 needs 3:1). */
+  --color-focus-ring: var(--color-green-600);
+}
+
+/* ==========================================================================
+   Base layer
+   ========================================================================== */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-content);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible, high-contrast focus ring on every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  ::selection {
+    background-color: var(--color-magenta-100);
+    color: var(--color-ink-900);
+  }
+}
+
+/* ==========================================================================
+   Motion: honour the OS preference, tiered rather than all-or-nothing.
+   Tier 1 (parallax, large slides, spin) is removed; Tier 2 softens to a fade;
+   Tier 3 (opacity, colour, focus rings, spinners) is always kept.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

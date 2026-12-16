@@ -1,0 +1,21 @@
+# Dependencies and local tooling
+node_modules/
+.next/
+build/
+out/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data
+*.db
+*.sqlite*
+
+# Logs
+*.log
