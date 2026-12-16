@@ -30,11 +30,22 @@ export const site = {
   /** Corporate motto, as printed on the client's catalogue. */
   motto: "Qualité et Persévérance impliquent Satisfaction.",
 
+  /**
+   * Location.
+   *
+   * KNOWN INCONSISTENCY — do not silently resolve. The client's own PDF prints
+   * `B.P. 32093 Yaoundé` in the page header but `Douala / Cameroun` in the
+   * footer, while the project brief says Douala-Yassa. Both values are recorded
+   * exactly as supplied; neither has been "corrected". Publish a single
+   * canonical address only after the client confirms which is current.
+   * Until then, prefer not to render `postalAddress` on a page.
+   */
   location: {
     city: "Douala",
     district: "Yassa",
     country: "Cameroon",
     countryCode: "CM",
+    /** Printed as-is from the PDF header — see the inconsistency note above. */
     postalAddress: "B.P. 32093 Yaoundé",
   },
 
