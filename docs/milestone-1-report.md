@@ -3,8 +3,32 @@
 **Milestone:** Foundation (scaffold, design system, brand recovery, content model)
 **Date:** 16 December 2026
 **Status:** ✅ Complete — all quality gates green
-**Scope of this milestone:** no public pages. `src/app/page.tsx` is a placeholder
-that proves the toolchain compiles; the bilingual site itself is Milestone 2.
+
+> ## ⚠️ CORRECTED IN MILESTONE 2 — READ THIS FIRST
+>
+> This report was written before the official logo file was inspected. **Several
+> factual claims in it were wrong.** They are corrected here and in the body
+> below; the original wording is kept only where it documents a mistake that was
+> actually made, so the record is honest.
+>
+> | Earlier claim (WRONG)                                          | Verified fact                                                                  |
+> | -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+> | "The client supplied no logo file"                             | The official logo was supplied **separately**, originally named `NSIR` (1478 × 1536 WebP). |
+> | The logo is "a circular badge in magenta, blue and green"      | That is the header artwork inside `DISPONIBILITE.pdf` and is **not** the logo. The official logo is **gold on black with green arcs**. |
+> | "There is no gold anywhere in it"                              | The official logo is **predominantly gold** (`#fcb100`).                        |
+> | `"Building Bridges, Growing Opportunities"` "is invented"      | It is the **approved English slogan** and is printed in the official logo.     |
+> | "Gold was invented and has been removed"                       | **Gold is an approved supporting website colour.** It is restored to the token set. |
+> | "No Git repository or remote"                                  | The repository exists with **three commits** on `main`; no remote is configured. |
+>
+> **What was actually right:** the French tagline, the French motto (`site.motto`),
+> the address discrepancy (Yaoundé vs Douala), the catalogue counts (7 / 24 / 48),
+> and the fact that no vector logo existed at the time.
+>
+> The full correction record is **§13** at the end of this document.
+>
+> **Scope of this milestone:** no public pages. `src/app/page.tsx` was a placeholder
+> that proved the toolchain compiles; the bilingual site itself is Milestone 2.
+
 
 ---
 
@@ -15,7 +39,7 @@ that proves the toolchain compiles; the bilingual site itself is Milestone 2.
 | Toolchain     | Next.js 16.5.2 (App Router) + React 19.3.1 + TypeScript 5.9.3 (strict)       |
 | Styling       | Tailwind CSS 4.3.5, CSS-first `@theme`, three-layer token architecture       |
 | Design system | `src/app/globals.css` — primitives → semantic → component usage              |
-| Brand         | Official logo recovered from the client's PDF; icons generated               |
+| Brand         | Official logo supplied separately (originally `NSIR`); icons regenerated from it |
 | Content model | `src/lib/site.ts` (corporate facts) and `src/lib/catalogue.ts` (48 products) |
 | Hardening     | Security headers in `next.config.ts`, `.gitignore`, `.env.example`           |
 | Documentation | `README.md`, `docs/design-direction.md`, `docs/brand/README.md`, this report |
@@ -76,41 +100,57 @@ So the package is installed but **not registered** with the skills directory. Th
 five were reviewed and are not needed yet. Registering them is a Milestone 2
 housekeeping task and requires no purchase.
 
-## 4. Brand recovery (the significant finding)
+## 4. Brand assets — what was actually true (corrected in Milestone 2)
 
-The client supplied **no logo file** — only `DISPONIBILITE.pdf`, a 5-page French
-catalogue exported from Microsoft Word. The logo inside it is a **JPEG**, not a
-vector. It was recovered with `scripts/pdf-extract-jpeg.py`.
+> **Historical note.** This section originally claimed the client had supplied no
+> logo and that the PDF artwork was "the official logo". Both were wrong. The
+> text below is the corrected account; the mistake is recorded so it is not
+> repeated.
 
-**What the logo actually is:** a circular badge in **magenta, blue and green**
-carrying the French motto _Qualité et Persévérance impliquent Satisfaction._
+The **official logo was supplied by the client in a separate file**, originally
+named `NSIR` (now `public/brand/nsic-logo.webp`, 1478 × 1536 px). It is a gold-on-black
+lockup: a globe emblem with green ribbon arcs, the gold `NSIC SARL` wordmark, and
+the approved English slogan _Building Bridges, Growing Opportunities._ beneath it.
 
-**What it is not:** there is **no gold** anywhere in it, and the phrase
-_"Building Bridges, Growing Opportunities"_ appears **nowhere** in any client
-material.
+The French motto _Qualité et Persévérance impliquent Satisfaction._ is approved
+company wording and is stored as `site.motto`. It is printed in the client's
+catalogue; it does **not** appear in the supplied logo image, despite the brief
+describing it as a logo motto (see `docs/brand/README.md`).
 
-Both of those were in my earlier draft. They were invented. They have been
-removed from the tokens, the design document and `site.ts`, and the removals are
-recorded as explicit corrections so they are not reintroduced. This is the
-clearest example this milestone of why the "never invent client facts" rule exists.
 
-Measured brand hexes (`scripts/brand-colors.py`):
+The artwork embedded in `DISPONIBILITE.pdf` is **not** the official logo and is
+not used anywhere on the site or in the icon set. It is retained only under
+`docs/brand/extracted/` as provenance.
 
-| Hue     | Hex       | Use                  |
-| ------- | --------- | -------------------- |
-| Green   | `#109e56` | Institutional anchor |
-| Blue    | `#0873bb` | Links / information  |
-| Magenta | `#db1181` | Ribbon accent        |
+Measured logo hexes (`scripts/brand-colors.py`):
 
-Icons were cropped to the mark only (bounds `x 54–132, y 44–112`), de-matted and
-emitted at 32/48/96/192/512 + 180 px. A dotted-frame fringe at 32 px was fixed in
-two passes (premultiplied-alpha resampling, then saturation-keyed transparency);
-border fringe fell from 41 px to 4 px. Details in `docs/brand/README.md`.
+| Role                   | Hex       | Use                                        |
+| ---------------------- | --------- | ------------------------------------------ |
+| Gold (dominant)        | `#fcb100` | Logo exact; basis of the approved gold ramp |
+| Green (ribbon arcs)    | `#2a8f06` | Logo exact; basis of the green ramp        |
+| Ground                 | `#000000` | The logo sits on black                     |
+| Lettering (slogan)     | `#f2f2f2` | White italics                              |
+
+The **approved website palette is wider than the logo**: deep green, refined gold,
+white and professional neutrals. Gold is an approved supporting website colour
+and does not need to appear in the logo to belong in the design system.
+
+Icons were regenerated from the official logo's **emblem only** (bounds
+`x 186–1282, y 14–762`), padded on the logo's own black ground and emitted at
+32/48/96/192/512 + 180 px. `src/app/icon.png` and `src/app/apple-icon.png` are
+copied from the 512 px and 180 px versions. Details in `docs/brand/README.md`.
+
 
 ## 5. Contrast audit — measured, not assumed
 
-Full output from `scripts/contrast.py`. Ratios are WCAG 2.1, computed from the
-actual token values.
+> **Superseded in Milestone 2.** The tables below measure the palette derived from
+> the **PDF artwork** (green/blue/magenta), which was retired once the official
+> gold-on-black logo was inspected. Current, authoritative figures are in
+> `docs/design-direction.md` §3 and produced by `scripts/contrast.py`. The method
+> and the lesson (measure every pair, never assume) stand; the numbers do not.
+
+Full output from `scripts/contrast.py` as run in Milestone 1. Ratios are WCAG 2.1,
+computed from the token values in use at that time.
 
 ### Normal text on `cream-100` `#f7f5f0`
 
@@ -198,7 +238,16 @@ Run from the project root on 16 December 2026:
 | Formatting           | `npx prettier --check .`        | ✅ all files match           |
 | Production build     | `npx next build`                | ✅ exit 0, compiled in 3.9 s |
 
-Build output routes: `/`, `/_not-found`, `/icon.png`, `/apple-icon.png`.
+Build output routes at the time: `/`, `/_not-found`, `/icon.png`, `/apple-icon.png`.
+(The Milestone 2 build output is recorded in `docs/milestone-2-report.md`.)
+
+### §6a. Catalogue verification — still valid
+
+The catalogue verification is unaffected by the brand corrections and remains the
+authoritative check: **7 categories, 24 groups, 48 products**, confirmed by both
+`scripts/count-catalogue.mjs` and `scripts/verify-catalogue.mjs`. Re-run both after
+any catalogue edit.
+
 Verified in the generated HTML: `<link rel="icon" href="/icon.png" sizes="512x512">`
 and `<link rel="apple-touch-icon" sizes="180x180">`, plus
 `<meta name="theme-color" content="#0b2e22">`.
@@ -256,32 +305,80 @@ directories are the cheapest wins.
 
 ## 10. Blockers
 
-| Blocker                                                                                                                                            | Impact                                                       | Owner      |
-| -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------- |
-| **No vector logo.** Only a 176 × 163 px JPEG exists; the mark is 79 × 69 px, so the 512 px icon is an upscale.                                     | Favicon is acceptable; a large on-page logo will look soft.  | **Client** |
-| **No Git repository or remote**, and `gh` is not installed.                                                                                        | No version control, no off-machine backup.                   | **User**   |
-| **Address inconsistency in the client's own PDF.** It prints `B.P. 32093 Yaoundé` but also `Douala / Cameroun`, while the brief says Douala-Yassa. | Cannot publish one canonical address until confirmed.        | **Client** |
-| **No confirmed English tagline.** The French line is verified; the English is my translation.                                                      | English pages ship with wording the client has not approved. | **Client** |
-| Disk headroom (3.1 GB)                                                                                                                             | Constrains Milestone 2 tooling.                              | **User**   |
+> **Corrected in Milestone 2.** Three of the blockers listed here were based on the
+> wrong brand reading. The official logo **was** supplied (it was simply not in the
+> project folder). The gold direction was **approved**, not invented. And a Git
+> repository **does** exist. The current blocker list is:
+
+| Blocker                                                                                       | Impact                                                    | Owner      |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------- |
+| **No vector logo.** The official logo is a 1478 × 1536 WebP raster, not a vector.             | Fine at site sizes; worth requesting for print/large use. | **Client** |
+| **No Git remote**, and `gh` is not installed.                                                  | No off-machine backup until a remote is added.            | **User**   |
+| **Address discrepancy**: PDF header `B.P. 32093 Yaoundé`, PDF footer `Douala / Cameroun`, brief `Douala-Yassa`, RCCM `YAE` prefix. | Cannot publish one canonical address until confirmed.     | **Client** |
+| **Exact brand hexes / clear-space rules** not supplied.                                       | Sampled values are used; designer values would confirm.   | **Client** |
+| **No photography supplied.**                                                                   | Site launches typographic only; no stock imagery used.    | **Client** |
+| Disk headroom (~3 GB free on `C:`)                                                             | Constrains heavy tooling.                                  | **User**   |
+
+*(The original, incorrect list is preserved in git history at commit `bd5549e`.)*
+
 
 ## 11. Next milestone (preview)
 
 ## 12. Repository baseline
 
-A Git repository was initialised on branch `main` with one commit:
+A Git repository exists on branch `main` with **three commits** (not one, as this
+section originally claimed):
 
 ```
+bd5549e  docs: flag the Yaounde/Douala postal-address inconsistency in site.ts
+e8317f8  chore: enforce LF line endings and fix fragile catalogue counter
 4ebd11d  chore: scaffold NSIC SARL foundation
-         41 files changed, 9204 insertions(+)
 ```
 
-`node_modules/`, `.next/` and all build artefacts were confirmed **absent** from
-the commit; only source, docs, scripts, brand assets and lockfiles are tracked.
-`.gitattributes` now enforces LF to match `.editorconfig` and Prettier.
+`node_modules/`, `.next/` and all build artefacts are absent from every commit;
+only source, docs, scripts, brand assets and lockfiles are tracked.
+`.gitattributes` enforces LF to match `.editorconfig` and Prettier.
 
-**No remote is configured and `gh` is not installed**, so this commit is only on
-this machine. See §10.
+**No remote is configured and `gh` is not installed**, so these commits exist only
+on this machine. Run `git remote add origin <url>` then `git push -u origin main`
+once a repository is created. See `docs/milestone-2-report.md` for the Milestone 2
+Git state.
 
-Milestone 2: bilingual routing and layout shell, self-hosted fonts (Archivo +
-Source Sans 3), the corporate homepage, category and product pages driven by
-`catalogue.ts`, and the contact/RFQ form with its mail and rate-limit path.
+---
+
+## 13. Correction record (Milestone 2)
+
+This section records, without softening, the factual errors in the original
+Milestone 1 report and what replaced them. It is kept so the mistakes cannot be
+quietly reintroduced.
+
+| # | Original claim                                                     | Why it was wrong                                                                                       | Corrected fact                                                                   |
+| - | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| 1 | "The client supplied no logo file."                                | The official logo was supplied separately (originally named `NSIR`); it simply was not in the repo.     | `public/brand/nsic-logo.webp`, 1478 × 1536.                                      |
+| 2 | "The logo is a circular badge in magenta, blue and green."         | That was the header artwork inside the PDF, which is not the logo.                                      | Official logo is **gold on black with green arcs**.                               |
+| 3 | "There is no gold anywhere in it."                                 | Wrong; the logo is predominantly gold.                                                                  | Gold `#fcb100` is the dominant logo colour.                                       |
+| 4 | `"Building Bridges, Growing Opportunities"` "is invented."         | It is the approved English slogan and is printed in the logo.                                           | Approved. Stored as `site.slogan`.                                                |
+| 5 | "Gold was invented and has been removed."                          | Gold is an approved supporting website colour.                                                          | Gold restored to the token set (`--color-gold-*`).                                |
+| 6 | "No Git repository or remote."                                     | A repository with three commits exists.                                                                 | Repo exists, 3 commits; no remote.                                               |
+| 7 | "The logo was recovered from the PDF."                             | It was not; the PDF artwork is a different image.                                                       | Logo located separately; PDF art retained only as provenance.                    |
+| 8 | "No confirmed English tagline."                                    | The English slogan is approved.                                                                         | `site.slogan`.                                                                    |
+| 9 | "UI UX Pro Max is not registered / not installed."                 | The package is installed globally (v2.15.0) and its SKILL.md was read.                                   | See `docs/design-direction.md` §2.                                               |
+
+### What was already right and stands
+
+- French tagline `Votre partenaire en approvisionnement de matières premières.`
+- French motto `Qualité et Persévérance impliquent Satisfaction.`
+- Address discrepancy flagged (Yaoundé vs Douala).
+- Catalogue counts **7 / 24 / 48**, verified two ways.
+- No vector logo existed at the time.
+- The Method lessons: never invent client facts; measure every contrast pair;
+  keep both catalogue verifiers green.
+
+### Why the error happened
+
+The Milestone 1 brand work located *an* image inside the PDF, assumed it was the
+logo because it was the only brand-looking artwork supplied, and never checked
+whether a separate logo file existed. It then built a whole palette and narrative
+around that assumption and presented it as measured fact. The corrective rule now
+in force: **verify provenance before deriving a design system from any asset.**
+

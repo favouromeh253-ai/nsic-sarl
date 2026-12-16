@@ -5,6 +5,15 @@
  * Never add certifications, statistics, testimonials, founding years or
  * product specifications that the client has not confirmed.
  */
+
+/**
+ * Locales the site is published in. Mirrors NEXT_PUBLIC_LOCALES; the two must
+ * stay aligned.
+ */
+export const locales = ["en", "fr"] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "en";
+
 export const site = {
   legalName: "NDJONYKO AND SON INDUSTRIAL COMPANY SARL",
   shortName: "NSIC SARL",
@@ -13,39 +22,62 @@ export const site = {
   url: "https://nsicsarl.com",
 
   /**
-   * Tagline as printed in the client's own catalogue: "Votre partenaire en
-   * approvisionnement de matières premières". The French is the source text.
+   * APPROVED COMPANY WORDING — all three strings below are confirmed by the
+   * client. They are three *distinct* expressions, not translations of one
+   * another, so do not "fix" one into the other:
    *
-   * The English is a straight translation of that same line, not a separate
-   * slogan — an earlier draft used an invented English tagline ("Building
-   * Bridges, Growing Opportunities.") that appears nowhere in the client's
-   * material, so it was removed. Replace the English here once the client
-   * approves official English wording.
+   *   slogan  English slogan — printed in the official logo artwork.
+   *   tagline French tagline — the client's own catalogue wording.
+   *   motto   French motto — approved; printed in the catalogue. (The supplied
+   *           logo image carries the English slogan only, not the motto.)
+   *
+   * (An earlier version of this file claimed the English slogan was an
+   * unapproved invention. That was wrong: it is approved and appears in the
+   * official logo. See docs/milestone-1-report.md §13.)
    */
-  tagline: {
-    fr: "Votre partenaire en approvisionnement de matières premières.",
-    en: "Your partner for raw material supply.",
-  },
-
-  /** Corporate motto, as printed on the client's catalogue. */
+  slogan: "Building Bridges, Growing Opportunities.",
+  tagline: "Votre partenaire en approvisionnement de matières premières.",
   motto: "Qualité et Persévérance impliquent Satisfaction.",
+
+  /**
+   * The official logo, supplied by the client as a separate file (originally
+   * named `NSIR`). It is NOT the artwork embedded in DISPONIBILITE.pdf.
+   *
+   * Stored byte-for-byte unmodified: never recolour, redraw, crop the lockup,
+   * distort or regenerate it. Rendered through `next/image` so the browser gets
+   * a properly sized variant.
+   */
+  logo: {
+    src: "/brand/nsic-logo.webp",
+    width: 1478,
+    height: 1536,
+    /** Text baked into the artwork — useful for the image's alt text. */
+    alt: "NSIC SARL — NDJONYKO AND SON INDUSTRIAL COMPANY SARL",
+  },
 
   /**
    * Location.
    *
    * KNOWN INCONSISTENCY — do not silently resolve. The client's own PDF prints
    * `B.P. 32093 Yaoundé` in the page header but `Douala / Cameroun` in the
-   * footer, while the project brief says Douala-Yassa. Both values are recorded
-   * exactly as supplied; neither has been "corrected". Publish a single
-   * canonical address only after the client confirms which is current.
-   * Until then, prefer not to render `postalAddress` on a page.
+   * footer, the project brief says Douala-Yassa, and the RCCM was registered
+   * under the `YAE` (Yaoundé) prefix. Those signals do not all agree. Both
+   * supplied values are recorded exactly as given; neither has been
+   * "corrected".
+   *
+   * Publish a single canonical address only after the client confirms which is
+   * current. Until then the site renders city + district + country (the value
+   * the brief confirms) and does NOT render `postalAddress`.
    */
   location: {
     city: "Douala",
     district: "Yassa",
     country: "Cameroon",
     countryCode: "CM",
-    /** Printed as-is from the PDF header — see the inconsistency note above. */
+    /**
+     * Printed as-is from the PDF header. Contradicted by the PDF footer and by
+     * the brief — see the note above. Do not render until confirmed.
+     */
     postalAddress: "B.P. 32093 Yaoundé",
   },
 
@@ -71,6 +103,18 @@ export const site = {
   },
 } as const;
 
+/**
+ * The approved brand line for a given locale.
+ *
+ * English pages carry the English slogan; French pages carry the French
+ * tagline. Each locale therefore shows the wording the client approved *in that
+ * language*, rather than a machine translation of the other one.
+ */
+export const brandLine: Record<Locale, string> = {
+  en: site.slogan,
+  fr: site.tagline,
+};
+
 /** `tel:`-safe form of a displayed phone number. */
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
@@ -81,10 +125,3 @@ export function whatsappHref(phone: string = site.contact.whatsapp): string {
   return `https://wa.me/${phone.replace(/\D/g, "")}`;
 }
 
-/**
- * Locales the site is published in. Mirrors NEXT_PUBLIC_LOCALES; the two must
- * stay aligned when the i18n layer lands in Milestone 2.
- */
-export const locales = ["en", "fr"] as const;
-export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "en";

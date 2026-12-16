@@ -1,120 +1,78 @@
 """
-Derive web icon assets from the client's logo.
+Derive web icon assets from the client's OFFICIAL logo.
 
-The supplied logo is a low-resolution JPEG badge, not a vector. It is a full
-lockup: wordmark on top, mark in the middle, legal name + motto underneath. At
-favicon sizes the text is illegible, so the icon is cropped to the mark alone
-(measured bounds: x 54..132, y 44..112 in the 176x163 source).
+Source: public/brand/nsic-logo.webp - 1478x1536, supplied by the client as a
+separate file (originally named NSIR). It is the only official artwork; the
+mark embedded in DISPONIBILITE.pdf is NOT the logo and must not be used here.
 
-The artwork is only cropped, resampled and de-matted; it is never redrawn, so
-the mark stays the client's own.
+The logo is a full lockup on a black ground: emblem (globe + gold arcs) on
+top, the NSIC SARL wordmark, then the approved English slogan. At favicon
+sizes the text is illegible, so the icon crops to the EMBLEM ALONE.
 
-NOTE: these are raster stopgaps derived from a 79x69 px source. Request a vector
-(SVG/AI/PDF) original from the client before launch; see docs/brand/README.md.
+Treatment is mechanical: crop, pad to square, resample. No recolouring, no
+redrawing. The black ground is kept (not keyed out) because it is part of the
+official artwork: gold-on-black reads on both light and dark browser chrome.
 
-Usage: python scripts/make-icons.py <logo.jpg> <out_dir>
+Usage: python scripts/make-icons.py [source] [out_dir]
 """
 
 from __future__ import annotations
 
-import colorsys
 import sys
 from pathlib import Path
 
 from PIL import Image
 
-# Mark bounds inside the supplied 176x163 badge, found by scripts/mark-bounds.py.
-MARK_BOX = (54, 44, 133, 113)
+SOURCE = "public/brand/nsic-logo.webp"
+OUT_DIR = "docs/brand/icons"
+
+# Emblem bounds inside the 1478x1536 source, measured by row/column coverage
+# (scripts/mark-bounds.py). x0, y0, x1, y1 - exclusive right/bottom.
+EMBLEM_BOX = (186, 14, 1282, 762)
 
 ICON_SIZES = (32, 48, 96, 192, 512)
 APPLE_SIZE = 180
-
-# Near-neutral pixels are the page/background showing through the badge. The
-# mark is fully saturated, so saturation is a reliable key (see to_transparent).
-SAT_CUTOFF = 0.18  # below this, treat as grey background
-VAL_CUTOFF = 0.85  # above this value, only mostly-white pixels are background
-SAT_PALE = 0.30
-# Padding around the mark, as a fraction of the mark's longest edge.
-PAD_RATIO = 0.10
+PAD_RATIO = 0.06  # breathing room around the emblem, fraction of longest edge
 
 
-def to_transparent(image: Image.Image) -> Image.Image:
-    """
-    Knock out the page background so the icon reads on light and dark chrome.
-
-    A white-only cutoff is not enough: JPEG compression leaves light grey pixels
-    along the artwork edge that survive a binary test and then show up as a
-    dotted frame at 32px. The mark itself is made entirely of saturated colour
-    (magenta, blue, green), so transparency is keyed on saturation and lightness
-    instead, which removes the neutral fringe but keeps every real edge.
-    """
-    rgba = image.convert("RGBA")
-    pixels = rgba.load()
-    for y in range(rgba.height):
-        for x in range(rgba.width):
-            r, g, b, _ = pixels[x, y]
-            _hue, sat, val = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-            neutral = sat < SAT_CUTOFF
-            pale = val > VAL_CUTOFF and sat < SAT_PALE
-            if neutral or pale:
-                pixels[x, y] = (255, 255, 255, 0)
-            else:
-                pixels[x, y] = (r, g, b, 255)
-    return rgba
-
-
-def square_with_padding(image: Image.Image) -> Image.Image:
-    """Pad to a square canvas so the mark is never stretched."""
-    longest = max(image.width, image.height)
-    pad = round(longest * PAD_RATIO)
-    side = longest + pad * 2
-    canvas = Image.new("RGBA", (side, side), (255, 255, 255, 0))
-    canvas.paste(
-        image,
-        ((side - image.width) // 2, (side - image.height) // 2),
-        image,
-    )
+def square_padded(emblem: Image.Image, pad_ratio: float, ground: tuple[int, int, int]) -> Image.Image:
+    """Centre the emblem on a square canvas filled with the logo black."""
+    longest = max(emblem.width, emblem.height)
+    side = round(longest * (1 + pad_ratio * 2))
+    canvas = Image.new("RGB", (side, side), ground)
+    canvas.paste(emblem, ((side - emblem.width) // 2, (side - emblem.height) // 2))
     return canvas
 
 
-def resize_rgba(image: Image.Image, edge: int) -> Image.Image:
-    """
-    Resize an RGBA image without letting transparent pixels bleed into the
-    artwork.
-
-    PIL resizes channels independently, so fully transparent white pixels get
-    averaged into the RGB of neighbouring opaque pixels and produce a light
-    fringe (visible as a dotted frame at 32px). Premultiplying the colour by
-    alpha before resampling, then dividing it back out, keeps the edges clean.
-    """
-    premultiplied = image.convert("RGBa")  # lowercase 'a' = premultiplied
-    resized = premultiplied.resize((edge, edge), Image.LANCZOS)
-    return resized.convert("RGBA")
-
-
 def main() -> int:
-    if len(sys.argv) != 3:
-        print("usage: python scripts/make-icons.py <logo.jpg> <out_dir>", file=sys.stderr)
-        return 2
-
-    out_dir = Path(sys.argv[2])
+    source_path = Path(sys.argv[1] if len(sys.argv) > 1 else SOURCE)
+    out_dir = Path(sys.argv[2] if len(sys.argv) > 2 else OUT_DIR)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    source = Image.open(sys.argv[1]).convert("RGB")
-    mark = source.crop(MARK_BOX)
-    print(f"mark crop {mark.width}x{mark.height} from {MARK_BOX}")
+    source = Image.open(source_path).convert("RGB")
+    if source.size != (1478, 1536):
+        print(
+            f"unexpected source size {source.size}: EMBLEM_BOX was measured for "
+            "1478x1536 - remeasure with scripts/mark-bounds.py before proceeding",
+            file=sys.stderr,
+        )
+        return 1
 
-    icon = square_with_padding(to_transparent(mark))
-    print(f"padded canvas {icon.width}x{icon.height}")
+    ground = source.getpixel((2, 2))  # the logo's own black
+    emblem = source.crop(EMBLEM_BOX)
+    print(f"emblem crop {emblem.width}x{emblem.height} from {EMBLEM_BOX}, ground #{ground[0]:02x}{ground[1]:02x}{ground[2]:02x}")
+
+    square = square_padded(emblem, PAD_RATIO, ground)
+    print(f"square canvas {square.width}x{square.height}")
 
     for edge in ICON_SIZES:
         path = out_dir / f"icon-{edge}.png"
-        resize_rgba(icon, edge).save(path, "PNG", optimize=True)
+        square.resize((edge, edge), Image.LANCZOS).save(path, "PNG", optimize=True)
         print(f"{path}  {edge}x{edge}")
 
-    apple_path = out_dir / f"apple-icon-{APPLE_SIZE}.png"
-    resize_rgba(icon, APPLE_SIZE).save(apple_path, "PNG", optimize=True)
-    print(f"{apple_path}  {APPLE_SIZE}x{APPLE_SIZE}")
+    apple = out_dir / f"apple-icon-{APPLE_SIZE}.png"
+    square.resize((APPLE_SIZE, APPLE_SIZE), Image.LANCZOS).save(apple, "PNG", optimize=True)
+    print(f"{apple}  {APPLE_SIZE}x{APPLE_SIZE}")
     return 0
 
 
