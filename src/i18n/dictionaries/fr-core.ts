@@ -4,7 +4,7 @@ import type { Dictionary } from "./en";
  * French copy — part 1 of 4: metadata, navigation, shared labels, home.
  * Typed as `Dictionary`, so it must mirror the English key-for-key.
  */
-export const frCore: Dictionary = {
+export const frCore: Pick<Dictionary, "meta" | "nav" | "common" | "home"> = {
   meta: {
     siteName: "NSIC SARL",
     tagline: "Votre partenaire en approvisionnement de matières premières.",

@@ -10,10 +10,10 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.shortName} — ${site.tagline.en}`,
+    default: `${site.shortName} — ${site.slogan}`,
     template: `%s | ${site.shortName}`,
   },
-  description: site.tagline.fr,
+  description: site.tagline,
   applicationName: site.shortName,
   openGraph: {
     type: "website",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: ["fr_FR"],
     url: site.url,
-    title: `${site.shortName} — ${site.tagline.en}`,
+    title: `${site.shortName} — ${site.slogan}`,
   },
   robots: { index: true, follow: true },
 };

@@ -88,3 +88,47 @@ export const htmlLang: Record<Locale, string> = { en: "en", fr: "fr" };
 
 /** Human labels for the language switcher. */
 export const localeLabel: Record<Locale, string> = { en: "English", fr: "Français" };
+
+/**
+ * Reverse lookup: which route key does this path segment represent in this
+ * locale? `/fr/produits` -> "products". Returns null for unknown segments,
+ * which the route handler turns into a 404.
+ */
+export function routeKeyFromSegment(locale: Locale, segment: string): RouteKey | null {
+  for (const key of Object.keys(ROUTES) as RouteKey[]) {
+    if (ROUTES[key][locale] === segment) return key;
+  }
+  return null;
+}
+
+/** Every non-home route key, for generateStaticParams. */
+export const pageRouteKeys = [
+  "about",
+  "products",
+  "industries",
+  "services",
+  "quality",
+  "partnerships",
+  "contact",
+  "quote",
+] as const satisfies readonly RouteKey[];
+
+export type PageRouteKey = (typeof pageRouteKeys)[number];
+
+/** Path to a product category: `/en/products/<slug>` or `/fr/produits/<slug>`. */
+export function categoryHref(locale: Locale, categorySlug: string): string {
+  return `${href("products", locale)}/${categorySlug}`;
+}
+
+/**
+ * Path to a single product entry: `/<locale>/<products>/<category>/<product>`.
+ * `productSlug` is the slugified French product name (see catalogue-query).
+ */
+export function productHref(
+  locale: Locale,
+  categorySlug: string,
+  productSlug: string,
+): string {
+  return `${categoryHref(locale, categorySlug)}/${productSlug}`;
+}
+
