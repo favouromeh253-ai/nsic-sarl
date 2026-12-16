@@ -1,0 +1,19 @@
+# NSIC SARL — line-ending policy
+#
+# .editorconfig and Prettier both specify LF. Windows checkouts default to CRLF,
+# which made `prettier --check .` flag every file. Normalise on commit and store
+# LF in the repository so the two rules can never disagree again.
+
+* text=auto eol=lf
+
+# Binary assets must never be line-ending converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# Windows-only scripts may keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -14,11 +14,10 @@ export default function FoundationPlaceholder() {
         {site.shortName} · {site.domain}
       </p>
       <h1 className="text-display-2 text-content">Foundation in place.</h1>
-      <p className="text-lead max-w-prose text-content-muted">
+      <p className="max-w-prose text-lead text-content-muted">
         The design system, configuration and repository are ready. Site pages are
         delivered in the next milestone.
       </p>
     </main>
   );
 }
-

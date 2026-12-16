@@ -53,7 +53,11 @@ export const catalogue: readonly ProductCategory[] = [
         name: "Acidifiants & régulateurs d'acidité",
         products: [
           { name: "Acide citrique", packaging: "sac" },
-          { name: "Acide phosphorique 85 % Food Grade", packaging: "bidon", unit: "35 KG" },
+          {
+            name: "Acide phosphorique 85 % Food Grade",
+            packaging: "bidon",
+            unit: "35 KG",
+          },
           { name: "Citrate de sodium" },
           { name: "Bicarbonate de sodium" },
         ],
@@ -67,11 +71,7 @@ export const catalogue: readonly ProductCategory[] = [
       },
       {
         name: "Épaississants & stabilisants",
-        products: [
-          { name: "Xanthan Gum" },
-          { name: "CMC" },
-          { name: "Amidon de maïs" },
-        ],
+        products: [{ name: "Xanthan Gum" }, { name: "CMC" }, { name: "Amidon de maïs" }],
       },
       {
         name: "Colorants",
@@ -120,10 +120,7 @@ export const catalogue: readonly ProductCategory[] = [
       },
       {
         name: "Builders & auxiliaires",
-        products: [
-          { name: "Silicate 40/42", unit: "285 KG" },
-          { name: "EDTA" },
-        ],
+        products: [{ name: "Silicate 40/42", unit: "285 KG" }, { name: "EDTA" }],
       },
       {
         name: "Agents de formulation",

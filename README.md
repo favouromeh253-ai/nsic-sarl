@@ -8,13 +8,13 @@ Domain target: **nsicsarl.com**
 
 ## Stack
 
-| Layer      | Choice                                | Version  |
-| ---------- | ------------------------------------- | -------- |
-| Framework  | Next.js (App Router) + React         | 16.5.2 / 19.3.1 |
-| Language   | TypeScript (strict)                   | 5.9.3    |
-| Styling    | Tailwind CSS (CSS-first `@theme`)     | 4.3.5    |
-| Linting    | ESLint (`eslint-config-next`)         | 9.x      |
-| Formatting | Prettier + tailwind plugin            | 3.x      |
+| Layer      | Choice                            | Version         |
+| ---------- | --------------------------------- | --------------- |
+| Framework  | Next.js (App Router) + React      | 16.5.2 / 19.3.1 |
+| Language   | TypeScript (strict)               | 5.9.3           |
+| Styling    | Tailwind CSS (CSS-first `@theme`) | 4.3.5           |
+| Linting    | ESLint (`eslint-config-next`)     | 9.x             |
+| Formatting | Prettier + tailwind plugin        | 3.x             |
 
 Database, authentication, mail and storage providers are **deliberately not installed
 yet** — each is selected in the milestone that introduces it (see `docs/milestone-1-report.md`).

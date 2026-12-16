@@ -14,14 +14,14 @@ managers, plant engineers and importers who judge a supplier by how carefully it
 presents itself. The site therefore reads as a **serious trading house**, not a
 start-up landing page.
 
-| We lean into                                             | We deliberately avoid                            |
-| --------------------------------------------------------- | ------------------------------------------------ |
-| Near-square corners, precise 1px rules, hairlines          | Rounded pill cards, floating "blobs"             |
-| Deep green as a full-bleed surface, generous white space   | Gradients as decoration, decorative purple       |
-| The logo's magenta ribbon as a rare, deliberate accent     | Magenta or blue on large areas, or as body text  |
-| Archivo (tight, engineered display) + Source Sans 3 (calm) | Inter, Roboto, Arial, default system stacks      |
-| Documentary industrial photography, edge to edge           | Glossy renders, glassmorphism                    |
-| Type that scales with intent: display → heading → lead    | Eleven sizes with no hierarchy                   |
+| We lean into                                               | We deliberately avoid                           |
+| ---------------------------------------------------------- | ----------------------------------------------- |
+| Near-square corners, precise 1px rules, hairlines          | Rounded pill cards, floating "blobs"            |
+| Deep green as a full-bleed surface, generous white space   | Gradients as decoration, decorative purple      |
+| The logo's magenta ribbon as a rare, deliberate accent     | Magenta or blue on large areas, or as body text |
+| Archivo (tight, engineered display) + Source Sans 3 (calm) | Inter, Roboto, Arial, default system stacks     |
+| Documentary industrial photography, edge to edge           | Glossy renders, glassmorphism                   |
+| Type that scales with intent: display → heading → lead     | Eleven sizes with no hierarchy                  |
 
 **The one thing to remember:** the magenta ribbon. The client's logo is a
 magenta/blue/green triad, so the site takes **green as its institutional anchor**
@@ -56,10 +56,10 @@ NSIC without turning the page into a colour clash. Used with restraint.
 
 ### `UI UX Pro Max` — present, but not yet registered
 
-| Source                          | Status                                                             |
-| ------------------------------- | ------------------------------------------------------------------ |
-| `ui-ux-pro-max-cli` npm package | **Installed** (global, v2.15.0) with all six bundled sub-skills     |
-| `C:\Users\PC\.agents\skills`    | **Not registered** — so skills tooling does not list it            |
+| Source                          | Status                                                          |
+| ------------------------------- | --------------------------------------------------------------- |
+| `ui-ux-pro-max-cli` npm package | **Installed** (global, v2.15.0) with all six bundled sub-skills |
+| `C:\Users\PC\.agents\skills`    | **Not registered** — so skills tooling does not list it         |
 
 Sub-skills bundled in the package's `assets/skills/`: `banner-design`, `brand`,
 `design`, `design-system`, `slides`, `ui-styling`.
@@ -87,24 +87,24 @@ that script after changing any value so a failing pair is not re-introduced.
 
 ### 3.1 Brand hues (from the logo)
 
-| Hue     | Logo hex  | Role on the site                                  |
-| ------- | --------- | ------------------------------------------------- |
-| Green   | `#109e56` | Institutional anchor, rules, primary marks        |
-| Blue    | `#0873bb` | Links and information                             |
-| Magenta | `#db1181` | The ribbon accent — rules, eyebrow, active nav    |
+| Hue     | Logo hex  | Role on the site                               |
+| ------- | --------- | ---------------------------------------------- |
+| Green   | `#109e56` | Institutional anchor, rules, primary marks     |
+| Blue    | `#0873bb` | Links and information                          |
+| Magenta | `#db1181` | The ribbon accent — rules, eyebrow, active nav |
 
 ### 3.2 Text and surface tokens, with measured contrast
 
-| Role                            | Token             | Value     | On `cream-100` `#f7f5f0` |
-| ------------------------------- | ----------------- | --------- | ------------------------ |
-| Page background                 | `cream-100`       | `#f7f5f0` | —                        |
-| Body text                       | `ink-900`         | `#131614` | **16.72 : 1** ✔          |
-| Secondary text                  | `ink-600`         | `#4a5a54` | **6.69 : 1** ✔           |
-| Headings / dark anchor surface  | `green-900`       | `#0b2e22` | **13.50 : 1** ✔          |
-| Green text + primary action     | `green-700`       | `#0a6b3a` | **6.07 : 1** ✔           |
-| Link text                       | `blue-700`        | `#065c96` | **6.47 : 1** ✔           |
-| Magenta text / accent           | `magenta-700`     | `#a80c62` | **6.66 : 1** ✔           |
-| Hairlines only                  | `stone-400`       | `#8d918a` | 2.94 : 1 ✘ (never text)  |
+| Role                           | Token         | Value     | On `cream-100` `#f7f5f0` |
+| ------------------------------ | ------------- | --------- | ------------------------ |
+| Page background                | `cream-100`   | `#f7f5f0` | —                        |
+| Body text                      | `ink-900`     | `#131614` | **16.72 : 1** ✔          |
+| Secondary text                 | `ink-600`     | `#4a5a54` | **6.69 : 1** ✔           |
+| Headings / dark anchor surface | `green-900`   | `#0b2e22` | **13.50 : 1** ✔          |
+| Green text + primary action    | `green-700`   | `#0a6b3a` | **6.07 : 1** ✔           |
+| Link text                      | `blue-700`    | `#065c96` | **6.47 : 1** ✔           |
+| Magenta text / accent          | `magenta-700` | `#a80c62` | **6.66 : 1** ✔           |
+| Hairlines only                 | `stone-400`   | `#8d918a` | 2.94 : 1 ✘ (never text)  |
 
 ### 3.3 Hard rules
 
@@ -118,7 +118,6 @@ that script after changing any value so a failing pair is not re-introduced.
 - **Focus ring** is `green-600` (`#0d8348`): 4.42 : 1 on `cream-100` and
   3.05 : 1 on `green-900`, so one ring colour stays visible on both surfaces
   (WCAG 1.4.11 needs 3 : 1). This is why it is not the logo green.
-
 
 ## 4. Typography
 
@@ -139,15 +138,15 @@ that script after changing any value so a failing pair is not re-introduced.
 
 ## 6. Motion rules
 
-| Interaction              | Behaviour                                                             |
-| ------------------------ | --------------------------------------------------------------------- |
-| Link / nav hover         | Magenta underline grows from left, `transform: scaleX(1)` — 220 ms   |
-| Button press             | `scale(0.96)` on tap, spring 400/30                                   |
-| Card / tile hover        | Border colour + arrow translate 4px; never a layout jump             |
-| Section reveal           | Opacity + 12 px translate, once, IntersectionObserver, ≤ 400 ms       |
-| Form feedback            | One control, continuous loading → success → error                     |
-| Page transition          | None on launch (avoids delay and motion sickness)                     |
-| `prefers-reduced-motion` | Tier 1 removed, Tier 2 becomes a ≤200 ms fade, Tier 3 kept            |
+| Interaction              | Behaviour                                                          |
+| ------------------------ | ------------------------------------------------------------------ |
+| Link / nav hover         | Magenta underline grows from left, `transform: scaleX(1)` — 220 ms |
+| Button press             | `scale(0.96)` on tap, spring 400/30                                |
+| Card / tile hover        | Border colour + arrow translate 4px; never a layout jump           |
+| Section reveal           | Opacity + 12 px translate, once, IntersectionObserver, ≤ 400 ms    |
+| Form feedback            | One control, continuous loading → success → error                  |
+| Page transition          | None on launch (avoids delay and motion sickness)                  |
+| `prefers-reduced-motion` | Tier 1 removed, Tier 2 becomes a ≤200 ms fade, Tier 3 kept         |
 
 Animation budget per viewport: at most one orchestrated entrance; no looping motion
 except a loading spinner; no auto-playing carousels.

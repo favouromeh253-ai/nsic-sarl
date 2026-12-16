@@ -9,10 +9,10 @@ product catalogue, 5 pages, produced in Microsoft Word). The logo was embedded i
 that PDF as a JPEG, not as a vector, and was recovered with
 `scripts/pdf-extract-jpeg.py`:
 
-| File                           | What it is                                  | Size        |
-| ------------------------------ | ------------------------------------------- | ----------- |
-| `extracted/image-02.jpg`       | **The official logo**, full circular lockup  | 176 × 163 px |
-| `extracted/image-01.jpg`       | Tri-band brand strip (magenta/cyan/green)    | 791 × 29 px  |
+| File                     | What it is                                  | Size         |
+| ------------------------ | ------------------------------------------- | ------------ |
+| `extracted/image-02.jpg` | **The official logo**, full circular lockup | 176 × 163 px |
+| `extracted/image-01.jpg` | Tri-band brand strip (magenta/cyan/green)   | 791 × 29 px  |
 
 ## 2. The logo
 
@@ -24,19 +24,19 @@ A circular badge with four elements:
 4. the wordmark `NSIC SARL` above, and
    `NDJONYKO AND SON INDUSTRIAL COMPANY SARL` + the motto below.
 
-**The motto printed inside the logo is:** *Qualité et Persévérance impliquent
-Satisfaction.* This is stored as `site.motto`.
+**The motto printed inside the logo is:** _Qualité et Persévérance impliquent
+Satisfaction._ This is stored as `site.motto`.
 
 ## 3. Measured brand colours
 
 Sampled from the logo and the strip with `scripts/brand-colors.py`:
 
-| Role     | Hex       | Notes                                            |
-| -------- | --------- | ------------------------------------------------ |
-| Green    | `#109e56` | leaves / banner / dot                            |
-| Blue     | `#0873bb` | left leaf                                        |
-| Magenta  | `#db1181` | ribbon                                           |
-| Cyan     | `#20aeec` | strip only — not used in UI tokens               |
+| Role    | Hex       | Notes                              |
+| ------- | --------- | ---------------------------------- |
+| Green   | `#109e56` | leaves / banner / dot              |
+| Blue    | `#0873bb` | left leaf                          |
+| Magenta | `#db1181` | ribbon                             |
+| Cyan    | `#20aeec` | strip only — not used in UI tokens |
 
 **There is no gold, no black and no brown in the official brand.** An earlier
 draft of the design direction used a "green + gold" palette; that gold was
