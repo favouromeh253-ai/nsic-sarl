@@ -98,7 +98,7 @@ export function ProductsPage({ locale, dict }: { locale: Locale; dict: Dictionar
             <ArrowRight />
           </Link>
           <p className="mt-8 text-[0.75rem] tracking-[0.1em] text-content-inverse-muted/70 uppercase">
-            {catalogueStats.categories} {dict.common.categories} ·{" "}
+            {catalogueStats.categories} {dict.products.categoryLabel} ·{" "}
             {catalogueStats.groups} {dict.common.groups} ·{" "}
             {catalogueStats.products} {dict.common.products}
           </p>
