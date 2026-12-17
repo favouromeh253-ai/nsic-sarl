@@ -1,101 +1,117 @@
-import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, type Locale } from "@/lib/site";
 import { href } from "@/i18n/routing";
-import type { Locale } from "@/lib/site";
 import type { Dictionary } from "@/i18n";
-import { ArrowRight } from "@/components/ui/button";
-import { Eyebrow, Section, GoldRule } from "@/components/layout-primitives";
+import { PageHeader, Section, SectionIntro } from "@/components/layout-primitives";
+import { BrandPlate } from "@/components/ui/brand-visual";
+import { CtaBand } from "@/components/ui/cta-band";
 
-export function AboutPage({
-  locale,
-  dict,
-}: {
-  locale: Locale;
-  dict: Dictionary;
-}) {
+/**
+ * About NSIC.
+ *
+ * Four movements: who we are, the verified company identity, the approved
+ * wording (slogan / tagline / motto) and the values behind them. Every fact is
+ * reproduced from src/lib/site.ts — nothing here is embellished.
+ */
+export function AboutPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const identity = [
+    { label: dict.about.identityLegalName, value: site.legalName },
+    { label: dict.about.identityBrand, value: site.shortName },
+    { label: dict.about.identityRccm, value: site.registration.rccm },
+    { label: dict.about.identityNiu, value: site.registration.niu },
+    { label: dict.about.identityLocation, value: dict.about.identityLocationValue },
+    { label: dict.about.identityRegistry, value: dict.about.identityRegistryValue },
+  ];
+
   return (
     <>
-      <Eyebrow>{dict.about.eyebrow}</Eyebrow>
-      <h1 className="text-display-2 mt-3">{dict.about.title}</h1>
-      <p className="text-lead mt-6 max-w-2xl">{dict.about.lead}</p>
+      <PageHeader
+        index="01 / 08"
+        scene="orbit"
+        eyebrow={dict.about.eyebrow}
+        title={dict.about.title}
+        lead={dict.about.lead}
+        aside={<BrandPlate caption={site.motto} className="min-h-[20rem]" />}
+      />
 
       <Section tone="light" id="about-company">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
-            <h2 className="text-heading-3">{dict.about.whoTitle}</h2>
-            <p className="mt-4 text-content-muted">{dict.about.whoBody}</p>
-            <p className="mt-4 text-content-muted">{dict.about.whoBody2}</p>
+            <SectionIntro title={dict.about.whoTitle} />
+            <p className="mt-8 text-lead text-content">{dict.about.whoBody}</p>
+            <p className="mt-5 max-w-2xl text-content-muted">{dict.about.whoBody2}</p>
           </div>
-          <div className="border border-border rounded-md p-5 sm:p-8 text-sm text-content-muted">
-            <dl className="space-y-3">
-              <dt className="font-semibold text-content">{dict.about.identityLegalName}</dt>
-              <dd className="text-sm">{site.legalName}</dd>
-              <dt className="font-semibold text-content">{dict.about.identityBrand}</dt>
-              <dd className="text-sm">{site.shortName}</dd>
-              <dt className="font-semibold text-content">{dict.about.identityRccm}</dt>
-              <dd className="text-sm">{site.registration.rccm}</dd>
-              <dt className="font-semibold text-content">{dict.about.identityNiu}</dt>
-              <dd className="text-sm">{site.registration.niu}</dd>
-              <dt className="font-semibold text-content">{dict.about.identityLocation}</dt>
-              <dd className="text-sm">{dict.about.identityLocationValue}</dd>
-              <dt className="font-semibold text-content">{dict.about.identityRegistry}</dt>
-              <dd className="text-sm">{dict.about.identityRegistryValue}</dd>
+
+          <aside aria-labelledby="company-identity" className="panel self-start p-6 sm:p-8">
+            <h2
+              id="company-identity"
+              className="text-[0.6875rem] tracking-[0.16em] text-content-muted uppercase"
+            >
+              {dict.about.identityTitle}
+            </h2>
+            <dl className="mt-5 divide-y divide-border border-t border-border">
+              {identity.map((row) => (
+                <div key={row.label} className="grid gap-1 py-3.5 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                  <dt className="text-[0.75rem] font-semibold tracking-[0.08em] text-content-muted uppercase">
+                    {row.label}
+                  </dt>
+                  <dd className="text-[0.9375rem] text-content">{row.value}</dd>
+                </div>
+              ))}
             </dl>
-          </div>
+          </aside>
         </div>
       </Section>
 
       <Section tone="raised" id="about-wording">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <h2 className="text-heading-3">{dict.about.linesTitle}</h2>
-            <dl className="mt-4 space-y-4 text-sm text-content-muted">
-              <div>
-                <dt className="font-semibold text-content">{dict.about.linesSlogan}</dt>
-                <dd className="text-[0.875rem] italic">{site.slogan}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-content">{dict.about.linesTagline}</dt>
-                <dd className="text-[0.875rem]">{site.tagline}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-content">{dict.about.linesMotto}</dt>
-                <dd className="text-[0.875rem]">{site.motto}</dd>
-              </div>
-            </dl>
-          </div>
-          <div>
-            <h2 className="text-heading-3">{dict.about.valuesTitle}</h2>
-            <p className="mt-4 text-content-muted">{dict.about.valuesBody}</p>
-            <ul className="mt-6 space-y-5 text-sm text-content-muted">
-              {dict.about.values.map((value) => (
-                <li key={value.title}>
-                  <h3 className="font-display font-semibold text-content">{value.title}</h3>
-                  <p className="mt-1">{value.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <SectionIntro title={dict.about.linesTitle} lead={dict.about.valuesBody} />
+
+        <dl className="mt-10 grid gap-px border border-border bg-border lg:grid-cols-3">
+          {[
+            { term: dict.about.linesSlogan, value: site.slogan },
+            { term: dict.about.linesTagline, value: site.tagline },
+            { term: dict.about.linesMotto, value: site.motto },
+          ].map((line) => (
+            <div key={line.term} className="bg-surface p-6 sm:p-8">
+              <dt className="text-[0.6875rem] tracking-[0.16em] text-content-muted uppercase">
+                {line.term}
+              </dt>
+              <dd className="text-heading-3 mt-4 text-content">{line.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section tone="light" id="about-values">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <SectionIntro title={dict.about.valuesTitle} />
+
+          <ol className="grid gap-px border border-border bg-border">
+            {dict.about.values.map((value, index) => (
+              <li key={value.title} className="grid gap-4 bg-surface p-6 sm:grid-cols-[3.5rem_1fr] sm:gap-8 sm:p-8">
+                <span className="index-numeral text-accent-content">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-content">
+                    {value.title}
+                  </h3>
+                  <p className="mt-2 text-content-muted">{value.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 
-      <Section tone="dark" id="about-registration">
-        <div className="max-w-2xl">
-          <Eyebrow tone="dark">{dict.about.linesSlogan}</Eyebrow>
-          <h2 className="text-heading-3 mt-3">{dict.about.ctaTitle}</h2>
-          <GoldRule className="mt-6" />
-          <p className="text-lead mt-6 max-w-xl text-content-inverse-muted">
-            {dict.about.ctaBody}
-          </p>
-          <Link
-            href={href("contact", locale)}
-            className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-accent-content-inverse underline decoration-accent-content-inverse/40 underline-offset-[6px] transition-colors hover:decoration-accent-content-inverse"
-          >
-            {dict.common.contactUs}
-            <ArrowRight />
-          </Link>
-        </div>
-      </Section>
+      <CtaBand
+        eyebrow={dict.about.linesSlogan}
+        title={dict.about.ctaTitle}
+        body={dict.about.ctaBody}
+        actions={[
+          { href: href("contact", locale), label: dict.common.contactUs },
+          { href: href("quote", locale), label: dict.common.requestQuote, kind: "ghost" },
+        ]}
+      />
     </>
   );
 }

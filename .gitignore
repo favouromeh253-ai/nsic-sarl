@@ -56,7 +56,7 @@ prisma/dev.db*
 # --- Private uploads & generated media --------------------------------------
 /uploads/private/
 /uploads/tmp/
-/storage/private/
+/storage/
 /private/
 !public/uploads/.gitkeep
 

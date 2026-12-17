@@ -154,6 +154,30 @@
 }
 
 /* ==========================================================================
+   Redesign layer — extended scale
+   ========================================================================== */
+
+@theme {
+  /* Third display step for editorial section openers. */
+  --text-display-3: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-display-3--line-height: 1.12;
+  --text-display-3--letter-spacing: -0.012em;
+
+  /* Large catalogue / statistic numerals. */
+  --text-stat: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.03em;
+
+  /* Two restrained elevations. Industrial surfaces sit flat; these add depth
+     only on interaction or for overlaid panels. */
+  --shadow-plate: 0 1px 0 rgb(20 22 19 / 0.04), 0 18px 36px -24px rgb(20 22 19 / 0.35);
+  --shadow-overlay: 0 24px 60px -32px rgb(14 26 10 / 0.55);
+
+  /* Tight vertical rhythm for stacked editorial bands. */
+  --spacing-band: clamp(3rem, 2rem + 3.5vw, 5.5rem);
+}
+
+/* ==========================================================================
    Base layer
    ========================================================================== */
 
@@ -238,6 +262,18 @@
   }
 }
 
+@utility container-wide {
+  /* Wider frame for the hero and full-bleed editorial bands. */
+  margin-inline: auto;
+  width: 100%;
+  max-width: 84rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
 @utility rule-gold {
   /* The signature 1px gold rule. Decorative only - never the sole indicator
      of state or meaning. */
@@ -262,3 +298,226 @@
     top: 1rem;
   }
 }
+
+/* ==========================================================================
+   Redesign layer — editorial utilities
+   Additive only: every utility below composes the existing palette so the
+   measured contrast ratios in the token layer remain untouched.
+   ========================================================================== */
+
+@utility rule-hair {
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+@utility rule-inverse {
+  height: 1px;
+  background-color: var(--color-border-inverse);
+}
+
+/* Fine engineering grid, used behind dark panels as an intentional stand-in
+   for photography. Purely decorative (always aria-hidden). */
+@utility pattern-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+}
+
+@utility pattern-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(20 22 19 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 22 19 / 0.05) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+/* Diagonal hairlines — a quiet industrial texture for panels. */
+@utility pattern-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(255 255 255 / 0.05) 0,
+    rgb(255 255 255 / 0.05) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+/* Editorial link: underline grows from the left on hover. */
+@utility link-edge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    opacity: 0.35;
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out-quiet);
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Panel with a hairline edge and a restrained lift on hover. */
+@utility panel {
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+@utility panel-hover {
+  &:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-plate);
+  }
+}
+
+/* Small caps numeral used for catalogue indices. */
+@utility index-numeral {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Motion + dimensional layer
+   ========================================================================== */
+
+/* Scroll reveal. Elements start hidden only when JavaScript is available, so
+   content is never trapped behind an animation. */
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 700ms var(--ease-out-quiet),
+      transform 700ms var(--ease-out-quiet);
+  }
+
+  [data-reveal][data-revealed="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slow rotation of the molecular lattice (CSS 3D, no WebGL). */
+@keyframes mol-spin {
+  from {
+    transform: rotateX(58deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(58deg) rotateZ(360deg);
+  }
+}
+
+@keyframes mol-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mol-scene {
+  perspective: 1100px;
+}
+
+.mol-spin {
+  transform-style: preserve-3d;
+  animation: mol-spin 46s linear infinite;
+}
+
+.mol-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(250 224 165 / 0.16);
+  border-radius: 9999px;
+}
+
+.mol-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: -0.3rem 0 0 -0.3rem;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 18px rgb(252 177 0 / 0.55);
+  animation: mol-breathe 6s ease-in-out infinite;
+}
+
+.mol-bond {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 1px;
+  transform-origin: 0 50%;
+  background: linear-gradient(to right, rgb(250 224 165 / 0.4), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mol-spin,
+  .mol-node {
+    animation: none;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hero headline entrance. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 900ms var(--ease-out-quiet) both;
+}
+
+/* Product tile: a restrained dimensional lift on hover. */
+.tilt-card {
+  transition:
+    transform 420ms var(--ease-out-quiet),
+    box-shadow 420ms var(--ease-out-quiet);
+}
+
+@media (hover: hover) {
+  .tilt-card:hover {
+    transform: perspective(1000px) rotateX(1.4deg) translateY(-4px);
+    box-shadow: var(--shadow-plate);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+}
+

@@ -1,62 +1,71 @@
-import Link from "next/link";
-import type { Locale } from "@/lib/site";
+import { type Locale, site } from "@/lib/site";
 import { href } from "@/i18n/routing";
 import type { Dictionary } from "@/i18n";
-import { PageHeader, Section, Eyebrow, GoldRule } from "@/components/layout-primitives";
-import { ArrowRight } from "@/components/ui/button";
+import { PageHeader, Section, SectionIntro } from "@/components/layout-primitives";
+import { BrandPlateLight } from "@/components/ui/brand-visual";
+import { CtaBand } from "@/components/ui/cta-band";
 
-/** Business partnerships: who we want to hear from and what we bring. */
+/**
+ * Business partnerships: who NSIC wants to hear from and what it brings to a
+ * commercial relationship. No partner is named because none has been confirmed.
+ */
 export function PartnershipsPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <>
       <PageHeader
+        index="07 / 08"
+        scene="lattice"
         eyebrow={dict.partnerships.eyebrow}
         title={dict.partnerships.title}
         lead={dict.partnerships.lead}
       />
 
       <Section tone="light">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
-            <h2 className="text-heading-3">{dict.partnerships.bodyTitle}</h2>
-            <p className="mt-4 text-content-muted">{dict.partnerships.body}</p>
-            <p className="mt-4 text-content-muted">{dict.partnerships.body2}</p>
+            <SectionIntro title={dict.partnerships.bodyTitle} />
+            <p className="mt-8 text-lead text-content">{dict.partnerships.body}</p>
+            <p className="mt-5 max-w-2xl text-content-muted">{dict.partnerships.body2}</p>
           </div>
-          <div>
-            <h2 className="font-display text-lg font-semibold text-content">
-              {dict.partnerships.offersTitle}
-            </h2>
-            <ul className="mt-4 divide-y divide-border border-y border-border">
-              {dict.partnerships.offers.map((offer) => (
-                <li key={offer.title} className="py-4">
-                  <h3 className="font-display text-[0.9375rem] font-semibold text-content">
-                    {offer.title}
-                  </h3>
-                  <p className="mt-0.5 text-[0.9375rem] text-content-muted">{offer.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+
+          <BrandPlateLight
+            index="NSIC"
+            caption={site.slogan}
+            className="hidden min-h-[20rem] self-start lg:block"
+          />
         </div>
       </Section>
 
-      <Section tone="dark">
-        <div className="max-w-2xl">
-          <Eyebrow tone="dark">{dict.partnerships.eyebrow}</Eyebrow>
-          <h2 className="text-heading-3 mt-3">{dict.partnerships.ctaTitle}</h2>
-          <GoldRule className="mt-6" />
-          <p className="text-lead mt-6 max-w-xl text-content-inverse-muted">
-            {dict.partnerships.ctaBody}
-          </p>
-          <Link
-            href={href("contact", locale)}
-            className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-accent-content-inverse underline decoration-accent-content-inverse/40 underline-offset-[6px] transition-colors hover:decoration-accent-content-inverse"
-          >
-            {dict.common.contactUs}
-            <ArrowRight />
-          </Link>
-        </div>
+      <Section tone="raised">
+        <SectionIntro
+          eyebrow={dict.partnerships.eyebrow}
+          title={dict.partnerships.offersTitle}
+        />
+
+        <ul className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2">
+          {dict.partnerships.offers.map((offer, index) => (
+            <li key={offer.title} className="bg-surface-raised p-6 sm:p-8">
+              <span className="index-numeral text-accent-content">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-4 font-display text-lg font-semibold text-content">
+                {offer.title}
+              </h3>
+              <p className="mt-2 text-[0.9375rem] text-content-muted">{offer.body}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
+
+      <CtaBand
+        eyebrow={dict.partnerships.eyebrow}
+        title={dict.partnerships.ctaTitle}
+        body={dict.partnerships.ctaBody}
+        actions={[
+          { href: href("contact", locale), label: dict.common.contactUs },
+          { href: href("quote", locale), label: dict.common.requestQuote, kind: "ghost" },
+        ]}
+      />
     </>
   );
 }

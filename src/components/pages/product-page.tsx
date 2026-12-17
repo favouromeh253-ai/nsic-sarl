@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Locale } from "@/lib/site";
 import { href, categoryHref, productHref } from "@/i18n/routing";
 import type { Dictionary } from "@/i18n";
-import { PageHeader, Section, Eyebrow, GoldRule } from "@/components/layout-primitives";
+import { PageHeader, Section, Eyebrow } from "@/components/layout-primitives";
 import { ArrowRight } from "@/components/ui/button";
+import { CtaBand } from "@/components/ui/cta-band";
 import { slugify } from "@/lib/catalogue-query";
 import { loadCatalogue } from "@/lib/catalogue-source";
 import { site } from "@/lib/site";
@@ -43,6 +45,7 @@ export async function ProductPage({
     { label: dict.common.packaging, value: packaging, stated: Boolean(packaging) },
     { label: dict.common.unit, value: product.unit, stated: Boolean(product.unit) },
   ];
+  const siblings = group.products.filter((item) => item.name !== product.name);
 
   return (
     <>
@@ -76,6 +79,7 @@ export async function ProductPage({
         eyebrow={category.name[locale]}
         title={product.name}
         lead={group.name}
+        scene="orbit"
       />
 
       <Section tone="light">
@@ -89,15 +93,32 @@ export async function ProductPage({
               {dict.products.backToCategory}
             </Link>
 
-            <dl className="mt-8 divide-y divide-border border-y border-border">
+            {product.image ? (
+              <div className="relative mt-6 aspect-[16/10] overflow-hidden border border-border bg-surface-raised">
+                <Image
+                  src={product.image.url}
+                  alt={
+                    (locale === "en"
+                      ? product.image.altEn || product.image.altFr
+                      : product.image.altFr || product.image.altEn) || product.name
+                  }
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 640px"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            ) : null}
+
+            <dl className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-3">
               {rows.map((row) => (
-                <div key={row.label} className="flex flex-wrap items-baseline gap-4 py-4">
-                  <dt className="w-40 shrink-0 text-[0.75rem] font-semibold tracking-[0.1em] text-content-muted uppercase">
+                <div key={row.label} className="bg-surface-raised p-5 sm:p-6">
+                  <dt className="text-[0.6875rem] tracking-[0.14em] text-content-muted uppercase">
                     {row.label}
                   </dt>
                   <dd
-                    className={`text-[0.9375rem] ${
-                      row.stated ? "text-content" : "text-content-muted"
+                    className={`mt-3 font-display text-lg leading-snug font-semibold ${
+                      row.stated ? "text-content" : "text-[0.9375rem] font-normal text-content-muted"
                     }`}
                   >
                     {row.value ?? dict.common.notStated}
@@ -106,7 +127,28 @@ export async function ProductPage({
               ))}
             </dl>
 
-            <p className="mt-6 max-w-xl border-l border-border-accent pl-4 text-[0.8125rem] text-content-muted">
+            {siblings.length > 0 ? (
+              <div className="mt-10">
+                <h2 className="text-[0.6875rem] tracking-[0.16em] text-content-muted uppercase">
+                  {group.name}
+                </h2>
+                <ul className="mt-4 divide-y divide-border border-y border-border">
+                  {siblings.map((sibling) => (
+                    <li key={sibling.name}>
+                      <Link
+                        href={productHref(locale, category.slug, slugify(sibling.name))}
+                        className="group flex items-baseline justify-between gap-4 py-3 text-[0.9375rem] text-content transition-colors hover:text-action"
+                      >
+                        {sibling.name}
+                        <ArrowRight className="text-accent-content opacity-0 transition-opacity group-hover:opacity-100" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            <p className="mt-8 max-w-xl border-l border-border-accent pl-4 text-[0.8125rem] text-content-muted">
               {dict.products.detailNote}
             </p>
           </div>
@@ -125,23 +167,18 @@ export async function ProductPage({
         </div>
       </Section>
 
-      <Section tone="dark">
-        <div className="max-w-2xl">
-          <Eyebrow tone="dark">{dict.products.groupsInCategory}</Eyebrow>
-          <h2 className="text-heading-3 mt-3">{category.name[locale]}</h2>
-          <GoldRule className="mt-6" />
-          <p className="text-lead mt-6 max-w-xl text-content-inverse-muted">
-            {dict.products.detailNote}
-          </p>
-          <Link
-            href={categoryHref(locale, category.slug)}
-            className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-accent-content-inverse underline decoration-accent-content-inverse/40 underline-offset-[6px] transition-colors hover:decoration-accent-content-inverse"
-          >
-            {dict.common.viewProducts}
-            <ArrowRight />
-          </Link>
-        </div>
-      </Section>
+      <CtaBand
+        eyebrow={dict.products.groupsInCategory}
+        title={category.name[locale]}
+        body={dict.products.detailNote}
+        actions={[
+          {
+            href: `${href("quote", locale)}?productInterest=${encodeURIComponent(product.name)}`,
+            label: dict.products.quoteForProduct,
+          },
+          { href: categoryHref(locale, category.slug), label: dict.common.viewProducts, kind: "ghost" },
+        ]}
+      />
     </>
   );
 }

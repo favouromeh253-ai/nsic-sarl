@@ -28,6 +28,15 @@ export type Product = {
   readonly packagingEn?: string;
   /** Net quantity per packaging unit, when the source states it. */
   readonly unit?: string;
+  /**
+   * Primary image assigned in the media library (database-backed only; the
+   * static catalogue has none). Absent when no image has been uploaded.
+   */
+  readonly image?: {
+    readonly url: string;
+    readonly altEn: string;
+    readonly altFr: string;
+  };
 };
 
 export type ProductGroup = {

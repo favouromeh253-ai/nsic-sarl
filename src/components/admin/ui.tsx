@@ -9,6 +9,9 @@ const NOTICES: Record<string, string> = {
   published: "Publication state updated.",
   "status-updated": "Status updated.",
   "note-added": "Note added (internal only).",
+  "media-uploaded": "Image uploaded.",
+  "media-deleted": "Image deleted.",
+  "media-updated": "Product images updated.",
 };
 
 const ERRORS: Record<string, string> = {
@@ -17,11 +20,16 @@ const ERRORS: Record<string, string> = {
   "group-mismatch": "The chosen group does not belong to the chosen category.",
   "not-found": "That record no longer exists.",
   "not-empty": "Still in use: remove or reassign its products first.",
-  "confirm-required": "Tick the confirmation box before deleting.",
+  "in-use": "This image is still assigned to a product. Detach it first.",
   "missing-id": "No record was selected.",
   "invalid-status": "Unknown status.",
   "empty-note": "Write something before adding a note.",
   "unknown-intent": "The request could not be understood.",
+  "confirm-required": "Tick the confirmation box before deleting.",
+  "no-file": "Choose an image file to upload.",
+  "upload-empty": "That file is empty.",
+  "upload-too-large": "That image is too large (limit 5 MB).",
+  "upload-unsupported": "Unsupported image type. Use JPG, PNG, WebP or AVIF.",
 };
 
 export function AdminNotice({

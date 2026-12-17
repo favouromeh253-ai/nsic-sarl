@@ -1,6 +1,8 @@
 import { catalogue as staticCatalogue, type ProductCategory, type ProductGroup } from "@/lib/catalogue";
 import { db, isDatabaseConfigured } from "@/lib/db/pool";
 import type { FlatProduct } from "@/lib/catalogue-query";
+import { primaryImageMap } from "@/lib/media/repository";
+import { mediaUrl } from "@/lib/storage";
 
 /**
  * Catalogue source for the public website.
@@ -24,6 +26,16 @@ type ProductRow = {
   packaging_en: string | null;
   unit: string | null;
 };
+
+let hasLoggedFailure = false;
+
+function describeError(error: unknown): string {
+  if (error instanceof Error) {
+    const code = (error as { code?: string }).code;
+    return `${error.name}${code ? ` (${code})` : ""}: ${error.message || "no message"}`;
+  }
+  return String(error);
+}
 
 export async function loadCatalogue(): Promise<readonly ProductCategory[]> {
   if (!isDatabaseConfigured()) return staticCatalogue;
@@ -52,6 +64,8 @@ export async function loadCatalogue(): Promise<readonly ProductCategory[]> {
 
     if (categories.rows.length === 0) return staticCatalogue;
 
+    const images = await primaryImageMap(db);
+
     const result: ProductCategory[] = categories.rows.map((category) => {
       const categoryGroups: ProductGroup[] = groups.rows
         .filter((group) => group.category_id === category.id)
@@ -59,12 +73,24 @@ export async function loadCatalogue(): Promise<readonly ProductCategory[]> {
           name: group.name,
           products: products.rows
             .filter((product) => product.group_id === group.id)
-            .map((product) => ({
-              name: product.name,
-              ...(product.packaging_fr ? { packaging: product.packaging_fr } : {}),
-              ...(product.packaging_en ? { packagingEn: product.packaging_en } : {}),
-              ...(product.unit ? { unit: product.unit } : {}),
-            })),
+            .map((product) => {
+              const image = images.get(product.id);
+              return {
+                name: product.name,
+                ...(product.packaging_fr ? { packaging: product.packaging_fr } : {}),
+                ...(product.packaging_en ? { packagingEn: product.packaging_en } : {}),
+                ...(product.unit ? { unit: product.unit } : {}),
+                ...(image
+                  ? {
+                      image: {
+                        url: mediaUrl(image.storageKey),
+                        altEn: image.altEn,
+                        altFr: image.altFr,
+                      },
+                    }
+                  : {}),
+              };
+            }),
         }));
 
       return {
@@ -76,10 +102,12 @@ export async function loadCatalogue(): Promise<readonly ProductCategory[]> {
 
     return result;
   } catch (error) {
-    console.error(
-      "Catalogue database read failed, serving the verified static catalogue:",
-      error instanceof Error ? error.message : error,
-    );
+    if (!hasLoggedFailure) {
+      hasLoggedFailure = true;
+      console.error(
+        `Catalogue database read failed, serving the verified static catalogue: ${describeError(error)}`,
+      );
+    }
     return staticCatalogue;
   }
 }

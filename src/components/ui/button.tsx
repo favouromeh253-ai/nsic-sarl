@@ -6,15 +6,15 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
  * library: a button is a styled link or button, nothing more.
  */
 
-type Variant = "primary" | "accent" | "outline" | "ghost";
+type Variant = "primary" | "accent" | "outline" | "inverse" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-display font-semibold tracking-[0.01em] transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out-quiet)] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
+  "group inline-flex items-center justify-center gap-2.5 font-display font-semibold tracking-[0.02em] transition-[background-color,border-color,color,transform] duration-[var(--duration-fast)] ease-[var(--ease-out-quiet)] focus-visible:outline-offset-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60";
 
 const sizes: Record<Size, string> = {
-  md: "min-h-11 px-5 text-[0.9375rem]",
-  lg: "min-h-12 px-6 text-base",
+  md: "min-h-11 px-5 text-[0.875rem]",
+  lg: "min-h-13 px-7 text-[0.9375rem]",
 };
 
 const variants: Record<Variant, string> = {
@@ -23,6 +23,8 @@ const variants: Record<Variant, string> = {
   accent: "bg-accent text-ink-900 hover:bg-gold-400",
   outline:
     "border border-border-strong text-content hover:border-content hover:bg-cream-50",
+  inverse:
+    "border border-border-inverse text-content-inverse hover:border-accent hover:bg-surface-inverse-raised",
   ghost: "text-content hover:text-green-700",
 };
 
@@ -71,3 +73,23 @@ export function ArrowRight({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** Up-right variant for external/lateral actions. */
+export function ArrowUpRight({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      className={className}
+    >
+      <path d="M4 12 12 4M6.5 4H12v5.5" strokeLinecap="square" />
+    </svg>
+  );
+}
+

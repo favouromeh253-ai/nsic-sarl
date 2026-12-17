@@ -30,7 +30,7 @@ export default async function AdminOverviewPage() {
       (SELECT count(*)::int FROM enquiries WHERE status = 'in_progress')   AS enquiries_in_progress,
       (SELECT count(*)::int FROM enquiries WHERE kind = 'quotation')       AS quotations_total,
       (SELECT count(*)::int FROM documents)                                AS documents_total,
-      (SELECT count(*)::int FROM product_images)                           AS images_total
+      (SELECT count(*)::int FROM media)                                    AS images_total
   `);
 
   const overview = counts.rows[0];

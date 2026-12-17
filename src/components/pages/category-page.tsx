@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { Locale } from "@/lib/site";
 import { href, productHref } from "@/i18n/routing";
 import { interpolate, type Dictionary } from "@/i18n";
-import { PageHeader, Section, Eyebrow, GoldRule } from "@/components/layout-primitives";
-import { ArrowRight } from "@/components/ui/button";
+import { PageHeader, Section } from "@/components/layout-primitives";
+import { BrandPlate } from "@/components/ui/brand-visual";
+import { CtaBand } from "@/components/ui/cta-band";
 import { packagingLine, slugify } from "@/lib/catalogue-query";
 import { flattenCatalogue, loadCatalogue } from "@/lib/catalogue-source";
 
@@ -33,36 +34,51 @@ export async function CategoryPage({
 
   return (
     <>
-      <PageHeader eyebrow={dict.products.eyebrow} title={category.name[locale]} lead={intro} />
+      <PageHeader
+        index="03 / 08"
+        scene="lattice"
+        eyebrow={dict.products.eyebrow}
+        title={category.name[locale]}
+        lead={intro}
+        aside={<BrandPlate index="NSIC" caption={category.name[locale]} className="min-h-[18rem]" />}
+      />
 
       <Section tone="light">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <Link
             href={href("products", locale)}
-            className="inline-flex items-center gap-2 font-display text-[0.875rem] font-semibold text-action hover:text-action-hover"
+            className="link-edge font-display text-[0.875rem] font-semibold text-action hover:text-action-hover"
           >
             <span aria-hidden="true">←</span>
             {dict.common.backToProducts}
           </Link>
-          <p className="text-[0.8125rem] tracking-[0.02em] text-content-muted">
+          <p className="text-[0.8125rem] tracking-[0.04em] text-content-muted">
             {interpolate(dict.products.entriesCount, { count: entries.length })}
           </p>
         </div>
 
-        <div className="mt-8 grid gap-px border border-border bg-border">
-          {category.groups.map((group) => (
+        <div className="mt-10 grid gap-px border border-border bg-border">
+          {category.groups.map((group, groupIndex) => (
             <section key={group.name} className="bg-surface p-6 sm:p-8">
-              <h2 className="font-display text-lg font-semibold text-content">{group.name}</h2>
-              <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
+              <div className="flex items-baseline gap-4">
+                <span className="index-numeral text-accent-content">
+                  {String(groupIndex + 1).padStart(2, "0")}
+                </span>
+                <h2 className="font-display text-lg font-semibold text-content">
+                  {group.name}
+                </h2>
+              </div>
+
+              <ul className="mt-5 grid gap-x-10 sm:grid-cols-2">
                 {group.products.map((product) => {
                   const line = packagingLine(product, locale);
                   return (
-                    <li key={product.name}>
+                    <li key={product.name} className="border-b border-border">
                       <Link
                         href={productHref(locale, category.slug, slugify(product.name))}
-                        className="flex items-baseline justify-between gap-4 border-b border-border py-3 text-[0.9375rem] text-content transition-colors hover:text-action"
+                        className="group flex items-baseline justify-between gap-4 py-3.5 text-[0.9375rem] text-content transition-colors hover:text-action"
                       >
-                        <span>{product.name}</span>
+                        <span className="font-display font-medium">{product.name}</span>
                         <span className="shrink-0 text-[0.75rem] text-content-muted">
                           {line ?? dict.common.notStated}
                         </span>
@@ -80,21 +96,15 @@ export async function CategoryPage({
         </p>
       </Section>
 
-      <Section tone="dark">
-        <div className="max-w-2xl">
-          <Eyebrow tone="dark">{dict.quote.eyebrow}</Eyebrow>
-          <h2 className="text-heading-3 mt-3">{dict.quote.title}</h2>
-          <GoldRule className="mt-6" />
-          <p className="text-lead mt-6 max-w-xl text-content-inverse-muted">{dict.quote.lead}</p>
-          <Link
-            href={href("quote", locale)}
-            className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-accent-content-inverse underline decoration-accent-content-inverse/40 underline-offset-[6px] transition-colors hover:decoration-accent-content-inverse"
-          >
-            {dict.common.requestQuote}
-            <ArrowRight />
-          </Link>
-        </div>
-      </Section>
+      <CtaBand
+        eyebrow={dict.quote.eyebrow}
+        title={dict.quote.title}
+        body={dict.quote.lead}
+        actions={[
+          { href: href("quote", locale), label: dict.common.requestQuote },
+          { href: href("products", locale), label: dict.common.viewAll, kind: "ghost" },
+        ]}
+      />
     </>
   );
 }

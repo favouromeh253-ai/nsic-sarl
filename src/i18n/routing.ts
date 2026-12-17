@@ -115,7 +115,41 @@ export const pageRouteKeys = [
 
 export type PageRouteKey = (typeof pageRouteKeys)[number];
 
-/** Path to a product category: `/en/products/<slug>` or `/fr/produits/<slug>`. */
+/**
+ * The same page in the other locale, from an actual pathname.
+ *
+ * Handles the home page, the eight static pages, category pages and product
+ * detail pages. Returns `null` when the path is outside the locale space, so
+ * callers can fall back to the locale home rather than guessing.
+ */
+export function alternateLocalePath(pathname: string, target: Locale): string | null {
+  const parts = pathname.split("/").filter(Boolean);
+  const current = parts[0];
+  if (!current || !isLocale(current)) return null;
+
+  const rest = parts.slice(1);
+  if (rest.length === 0) return href("home", target);
+
+  // Catalogue subtree: [products, category?] or [products, category, product].
+  const productsRoot = ROUTES.products[current];
+  if (productsRoot && rest[0] === productsRoot) {
+    const category = rest[1];
+    const product = rest[2];
+    if (rest.length === 1) return href("products", target);
+    if (category && product && rest.length === 3) return productHref(target, category, product);
+    if (category && rest.length === 2) return categoryHref(target, category);
+    return null;
+  }
+
+  const key = rest[0] ? routeKeyFromSegment(current, rest[0]) : null;
+  if (key && rest.length === 1) return href(key, target);
+
+  return null;
+}
+
+/**
+ * Path to a product category: `/en/products/<slug>` or `/fr/produits/<slug>`.
+ */
 export function categoryHref(locale: Locale, categorySlug: string): string {
   return `${href("products", locale)}/${categorySlug}`;
 }

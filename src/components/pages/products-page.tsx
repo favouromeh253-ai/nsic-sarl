@@ -1,17 +1,18 @@
+import Link from "next/link";
 import type { Locale } from "@/lib/site";
 import { href, categoryHref } from "@/i18n/routing";
 import type { Dictionary } from "@/i18n";
 import { packagingLine } from "@/lib/catalogue-query";
 import { flattenCatalogue, loadCatalogue } from "@/lib/catalogue-source";
 import { CatalogueBrowser, type BrowserProduct } from "@/components/catalogue-browser";
-import { PageHeader, Section, Eyebrow, GoldRule } from "@/components/layout-primitives";
-import Link from "next/link";
+import { PageHeader, Section, SectionIntro, Stat } from "@/components/layout-primitives";
 import { ArrowRight } from "@/components/ui/button";
+import { CtaBand } from "@/components/ui/cta-band";
 
 /**
- * Products index: page header, a searchable grid of every entry, then the
- * category cards with their group structure. Reads the published catalogue
- * from the database, so admin edits appear here.
+ * Products index: the searchable catalogue, its category overview and the
+ * quotation call to action. Reads the published catalogue from the database,
+ * so administrator edits appear here.
  */
 export async function ProductsPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const catalogue = await loadCatalogue();
@@ -30,6 +31,12 @@ export async function ProductsPage({ locale, dict }: { locale: Locale; dict: Dic
     groupName: entry.group.name,
     productSlug: entry.id.split("/")[1] ?? "",
     packaging: packagingLine(entry.product, locale),
+    imageUrl: entry.product.image?.url ?? null,
+    imageAlt: entry.product.image
+      ? locale === "en"
+        ? entry.product.image.altEn || entry.product.image.altFr
+        : entry.product.image.altFr || entry.product.image.altEn
+      : "",
   }));
 
   const categories = catalogue.map((category) => ({
@@ -40,10 +47,20 @@ export async function ProductsPage({ locale, dict }: { locale: Locale; dict: Dic
   return (
     <>
       <PageHeader
+        index="03 / 08"
+        scene="weave"
         eyebrow={dict.products.eyebrow}
         title={dict.products.title}
         lead={dict.products.lead}
       />
+
+      <section className="border-b border-border bg-surface">
+        <dl className="container-page grid gap-8 py-10 sm:grid-cols-3">
+          <Stat tone="light" value={stats.categories} label={dict.products.categoryLabel} />
+          <Stat tone="light" value={stats.groups} label={dict.common.groups} />
+          <Stat tone="light" value={stats.products} label={dict.common.products} />
+        </dl>
+      </section>
 
       <Section tone="light">
         <CatalogueBrowser
@@ -55,64 +72,62 @@ export async function ProductsPage({ locale, dict }: { locale: Locale; dict: Dic
       </Section>
 
       <Section tone="raised">
-        <Eyebrow>{dict.products.groupsInCategory}</Eyebrow>
-        <ul className="mt-8 grid gap-px border border-border bg-border lg:grid-cols-2">
+        <SectionIntro
+          eyebrow={dict.products.groupsInCategory}
+          title={dict.products.eyebrow}
+          lead={dict.products.detailNote}
+        />
+
+        <ul className="mt-12 grid gap-px border border-border bg-border lg:grid-cols-2">
           {catalogue.map((category) => (
-            <li key={category.slug} className="bg-surface-raised p-6 sm:p-8">
-              <div className="flex items-start justify-between gap-4">
-                <h2 className="text-heading-3 text-content">{category.name[locale]}</h2>
-                <Link
-                  href={categoryHref(locale, category.slug)}
-                  className="inline-flex shrink-0 items-center gap-1.5 font-display text-[0.8125rem] font-semibold text-action"
-                >
-                  {dict.common.viewProducts}
-                  <ArrowRight />
-                </Link>
+            <li key={category.slug} className="bg-surface-raised">
+              <div className="flex h-full flex-col p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="text-heading-3 text-content">{category.name[locale]}</h3>
+                  <Link
+                    href={categoryHref(locale, category.slug)}
+                    className="link-edge shrink-0 font-display text-[0.8125rem] font-semibold text-action hover:text-action-hover"
+                  >
+                    {dict.common.viewProducts}
+                    <ArrowRight />
+                  </Link>
+                </div>
+
+                <p className="mt-3 text-[0.9375rem] text-content-muted">
+                  {
+                    dict.products.categoryIntro[
+                      category.slug as keyof typeof dict.products.categoryIntro
+                    ]
+                  }
+                </p>
+
+                <dl className="mt-6 space-y-3 border-t border-border pt-4">
+                  {category.groups.map((group) => (
+                    <div key={group.name} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-4">
+                      <dt className="font-display text-[0.8125rem] font-semibold tracking-[0.02em] text-accent-content">
+                        {group.name}
+                      </dt>
+                      <dd className="text-[0.875rem] text-content-muted">
+                        {group.products.map((product) => product.name).join(" · ")}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <p className="mt-2 text-[0.9375rem] text-content-muted">
-                {dict.products.categoryIntro[
-                  category.slug as keyof typeof dict.products.categoryIntro
-                ]}
-              </p>
-              <dl className="mt-5 space-y-3 border-t border-border pt-4">
-                {category.groups.map((group) => (
-                  <div key={group.name}>
-                    <dt className="font-display text-[0.8125rem] font-semibold tracking-[0.02em] text-accent-content">
-                      {group.name}
-                    </dt>
-                    <dd className="mt-1 text-[0.875rem] text-content-muted">
-                      {group.products.map((product) => product.name).join(" · ")}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section tone="dark">
-        <div className="max-w-2xl">
-          <Eyebrow tone="dark">{dict.quote.eyebrow}</Eyebrow>
-          <h2 className="text-heading-3 mt-3">{dict.quote.title}</h2>
-          <GoldRule className="mt-6" />
-          <p className="text-lead mt-6 max-w-xl text-content-inverse-muted">
-            {dict.quote.lead}
-          </p>
-          <Link
-            href={href("quote", locale)}
-            className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-accent-content-inverse underline decoration-accent-content-inverse/40 underline-offset-[6px] transition-colors hover:decoration-accent-content-inverse"
-          >
-            {dict.common.requestQuote}
-            <ArrowRight />
-          </Link>
-          <p className="mt-8 text-[0.75rem] tracking-[0.1em] text-content-inverse-muted/70 uppercase">
-            {stats.categories} {dict.products.categoryLabel} ·{" "}
-            {stats.groups} {dict.common.groups} ·{" "}
-            {stats.products} {dict.common.products}
-          </p>
-        </div>
-      </Section>
+      <CtaBand
+        eyebrow={dict.quote.eyebrow}
+        title={dict.quote.title}
+        body={dict.quote.lead}
+        actions={[
+          { href: href("quote", locale), label: dict.common.requestQuote },
+          { href: href("contact", locale), label: dict.common.contactUs, kind: "ghost" },
+        ]}
+      />
     </>
   );
 }

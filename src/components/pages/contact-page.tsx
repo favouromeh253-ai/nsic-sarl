@@ -33,60 +33,64 @@ export function ContactPage({ locale, dict }: { locale: Locale; dict: Dictionary
   return (
     <>
       <PageHeader
+        index="08 / 08"
+        scene="orbit"
         eyebrow={dict.contact.eyebrow}
         title={dict.contact.title}
         lead={dict.contact.lead}
       />
 
       <Section tone="light">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div>
-            <ul className="grid grid-cols-1 divide-y divide-border border-y border-border">
+            <h2 className="text-[0.6875rem] tracking-[0.16em] text-content-muted uppercase">
+              {dict.contact.phonesTitle}
+            </h2>
+            <ul className="mt-4 divide-y divide-border border-y border-border">
               {site.contact.phones.map((phone) => (
-                <li
-                  key={phone}
-                  className="flex items-center gap-4 py-5 text-[0.9375rem]"
-                >
+                <li key={phone} className="flex items-center gap-4 py-4">
                   <a
                     href={telHref(phone)}
-                    className="block text-content underline underline-offset-2 hover:text-action"
+                    className="font-display text-lg font-semibold text-content tabular-nums transition-colors hover:text-action"
                   >
                     {phone}
                   </a>
-                  <span className="ml-auto shrink-0 text-xs text-content-muted">
+                  <span className="ml-auto text-[0.6875rem] tracking-[0.12em] text-content-muted uppercase">
                     {dict.common.call}
                   </span>
                 </li>
               ))}
-              <li className="flex items-center gap-4 py-5 text-[0.9375rem]">
+              <li className="py-4">
                 <a
                   href={whatsappHref()}
                   rel="noopener noreferrer"
                   target="_blank"
-                  className="block text-content underline underline-offset-2 hover:text-action"
+                  className="link-edge font-display text-[0.9375rem] font-semibold text-action hover:text-action-hover"
                 >
                   {dict.common.whatsapp} · {site.contact.whatsapp}
                 </a>
               </li>
-              <li className="flex items-center gap-4 py-5 text-[0.9375rem]">
+              <li className="py-4">
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="block text-content underline underline-offset-2 hover:text-action"
+                  className="link-edge font-display text-[0.9375rem] font-semibold text-action hover:text-action-hover"
                 >
                   {site.contact.email}
                 </a>
               </li>
             </ul>
 
-            <dl className="mt-8 border border-border bg-surface-raised p-6 sm:p-8">
-              <div>
-                <dt className="font-display text-base font-semibold text-content">
+            <dl className="mt-8 grid gap-px border border-border bg-border">
+              <div className="bg-surface-raised p-6">
+                <dt className="text-[0.6875rem] tracking-[0.16em] text-content-muted uppercase">
                   {dict.contact.locationTitle}
                 </dt>
-                <dd className="mt-2 text-content-muted">{dict.contact.locationValue}</dd>
+                <dd className="mt-2 font-display text-base font-semibold text-content">
+                  {dict.contact.locationValue}
+                </dd>
               </div>
-              <div className="mt-6 border-t border-border pt-5">
-                <dt className="font-display text-base font-semibold text-content">
+              <div className="bg-surface-raised p-6">
+                <dt className="text-[0.6875rem] tracking-[0.16em] text-content-muted uppercase">
                   {dict.contact.hoursTitle}
                 </dt>
                 <dd className="mt-2 text-[0.9375rem] text-content-muted">
@@ -97,17 +101,20 @@ export function ContactPage({ locale, dict }: { locale: Locale; dict: Dictionary
 
             <Link
               href={href("quote", locale)}
-              className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-action underline decoration-border-strong decoration-1 underline-offset-[6px] transition-colors hover:text-action-hover hover:decoration-accent"
+              className="link-edge mt-8 font-display font-semibold text-action hover:text-action-hover"
             >
               {dict.common.requestQuote}
               <ArrowRight />
             </Link>
           </div>
 
-          <div>
+          <div className="panel p-6 sm:p-8 lg:p-10">
             <Eyebrow>{dict.contact.formTitle}</Eyebrow>
-            <p className="mt-3 max-w-xl text-content-muted">{dict.contact.formNote}</p>
-            <div className="mt-6">
+            <p className="mt-4 max-w-xl text-[0.9375rem] text-content-muted">
+              {dict.contact.formNote}
+            </p>
+
+            <div className="mt-7">
               <Suspense fallback={null}>
                 <EnquiryStatus locale={locale} />
               </Suspense>
