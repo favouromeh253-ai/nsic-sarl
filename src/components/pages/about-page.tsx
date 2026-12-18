@@ -4,6 +4,7 @@ import type { Dictionary } from "@/i18n";
 import { PageHeader, Section, SectionIntro } from "@/components/layout-primitives";
 import { BrandPlate } from "@/components/ui/brand-visual";
 import { CtaBand } from "@/components/ui/cta-band";
+import { ScrollStory } from "@/components/motion/scroll-story";
 
 /**
  * About NSIC.
@@ -81,27 +82,32 @@ export function AboutPage({ locale, dict }: { locale: Locale; dict: Dictionary }
         </dl>
       </Section>
 
-      <Section tone="light" id="about-values">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionIntro title={dict.about.valuesTitle} />
+        <Section tone="light" id="about-values">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <SectionIntro title={dict.about.valuesTitle} />
 
-          <ol className="grid gap-px border border-border bg-border">
-            {dict.about.values.map((value, index) => (
-              <li key={value.title} className="grid gap-4 bg-surface p-6 sm:grid-cols-[3.5rem_1fr] sm:gap-8 sm:p-8">
-                <span className="index-numeral text-accent-content">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-display text-lg font-semibold text-content">
-                    {value.title}
-                  </h3>
-                  <p className="mt-2 text-content-muted">{value.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Section>
+            <ScrollStory>
+              <ol
+                data-story="rows"
+                className="grid gap-px border border-border bg-border"
+              >
+                {dict.about.values.map((value, index) => (
+                  <li key={value.title} className="grid gap-4 bg-surface p-6 sm:grid-cols-[3.5rem_1fr] sm:gap-8 sm:p-8">
+                    <span className="index-numeral text-accent-content">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-content">
+                        {value.title}
+                      </h3>
+                      <p className="mt-2 text-content-muted">{value.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </ScrollStory>
+          </div>
+        </Section>
 
       <CtaBand
         eyebrow={dict.about.linesSlogan}

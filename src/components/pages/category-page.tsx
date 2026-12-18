@@ -5,6 +5,7 @@ import { interpolate, type Dictionary } from "@/i18n";
 import { PageHeader, Section } from "@/components/layout-primitives";
 import { BrandPlate } from "@/components/ui/brand-visual";
 import { CtaBand } from "@/components/ui/cta-band";
+import { ScrollStory } from "@/components/motion/scroll-story";
 import { packagingLine, slugify } from "@/lib/catalogue-query";
 import { flattenCatalogue, loadCatalogue } from "@/lib/catalogue-source";
 
@@ -57,7 +58,8 @@ export async function CategoryPage({
           </p>
         </div>
 
-        <div className="mt-10 grid gap-px border border-border bg-border">
+        <ScrollStory>
+          <div data-story="rows" className="mt-10 grid gap-px border border-border bg-border">
           {category.groups.map((group, groupIndex) => (
             <section key={group.name} className="bg-surface p-6 sm:p-8">
               <div className="flex items-baseline gap-4">
@@ -89,7 +91,8 @@ export async function CategoryPage({
               </ul>
             </section>
           ))}
-        </div>
+          </div>
+        </ScrollStory>
 
         <p className="mt-8 max-w-2xl border-l border-border-accent pl-4 text-[0.8125rem] text-content-muted">
           {dict.products.detailNote}

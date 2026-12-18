@@ -8,6 +8,7 @@ import { CatalogueBrowser, type BrowserProduct } from "@/components/catalogue-br
 import { PageHeader, Section, SectionIntro, Stat } from "@/components/layout-primitives";
 import { ArrowRight } from "@/components/ui/button";
 import { CtaBand } from "@/components/ui/cta-band";
+import { ScrollStory } from "@/components/motion/scroll-story";
 
 /**
  * Products index: the searchable catalogue, its category overview and the
@@ -78,7 +79,11 @@ export async function ProductsPage({ locale, dict }: { locale: Locale; dict: Dic
           lead={dict.products.detailNote}
         />
 
-        <ul className="mt-12 grid gap-px border border-border bg-border lg:grid-cols-2">
+        <ScrollStory>
+          <ul
+            data-story="rows"
+            className="mt-12 grid gap-px border border-border bg-border lg:grid-cols-2"
+          >
           {catalogue.map((category) => (
             <li key={category.slug} className="bg-surface-raised">
               <div className="flex h-full flex-col p-6 sm:p-8">
@@ -116,7 +121,8 @@ export async function ProductsPage({ locale, dict }: { locale: Locale; dict: Dic
               </div>
             </li>
           ))}
-        </ul>
+          </ul>
+        </ScrollStory>
       </Section>
 
       <CtaBand

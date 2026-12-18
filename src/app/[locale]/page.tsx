@@ -125,9 +125,13 @@ export default async function HomePage({
           </Link>
         </div>
 
-        <Reveal>
-          <ul className="mt-12 border-t border-border-strong">
-            {catalogue.map((category, index) => {
+        <ScrollStory>
+          <Reveal>
+            <ul
+              data-story="rows"
+              className="mt-12 border-t border-border-strong"
+            >
+              {catalogue.map((category, index) => {
             const count = category.groups.reduce(
               (total, group) => total + group.products.length,
               0,
@@ -165,6 +169,7 @@ export default async function HomePage({
           })}
           </ul>
         </Reveal>
+        </ScrollStory>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border border-border bg-surface p-6 sm:p-8">
           <p className="max-w-xl text-[0.9375rem] text-content-muted">
@@ -197,7 +202,11 @@ export default async function HomePage({
           </Link>
         </div>
 
-        <ul className="mt-12 grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-4">
+        <ScrollStory>
+          <ul
+            data-story="rows"
+            className="mt-12 grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-4"
+          >
           {catalogue.slice(0, 4).map((category, index) => (
             <li
               key={category.slug}
@@ -214,7 +223,8 @@ export default async function HomePage({
               </p>
             </li>
           ))}
-        </ul>
+          </ul>
+        </ScrollStory>
       </Section>
 
       {/* ------------------------------------------------------------- process */}
@@ -252,6 +262,7 @@ export default async function HomePage({
 
       {/* ------------------------------------------------------------- quality */}
       <Section tone="raised">
+        <ScrollStory>
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
             <SectionIntro
@@ -284,12 +295,15 @@ export default async function HomePage({
             </dl>
           </div>
 
-          <BrandPlateLight
-            index="NSIC"
-            caption={dict.home.partnershipTitle}
-            className="hidden min-h-[26rem] lg:block"
-          />
+          <div data-story="parallax" className="hidden lg:block">
+            <BrandPlateLight
+              index="NSIC"
+              caption={dict.home.partnershipTitle}
+              className="min-h-[26rem]"
+            />
+          </div>
         </div>
+        </ScrollStory>
       </Section>
 
       {/* ----------------------------------------------------------------- cta */}

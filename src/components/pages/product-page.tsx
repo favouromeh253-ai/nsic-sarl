@@ -6,6 +6,7 @@ import type { Dictionary } from "@/i18n";
 import { PageHeader, Section, Eyebrow } from "@/components/layout-primitives";
 import { ArrowRight } from "@/components/ui/button";
 import { CtaBand } from "@/components/ui/cta-band";
+import { ScrollStory } from "@/components/motion/scroll-story";
 import { slugify } from "@/lib/catalogue-query";
 import { loadCatalogue } from "@/lib/catalogue-source";
 import { site } from "@/lib/site";
@@ -83,8 +84,9 @@ export async function ProductPage({
       />
 
       <Section tone="light">
+        <ScrollStory>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <div>
+          <div data-story="rise">
             <Link
               href={categoryHref(locale, category.slug)}
               className="inline-flex items-center gap-2 font-display text-[0.875rem] font-semibold text-action hover:text-action-hover"
@@ -165,6 +167,7 @@ export async function ProductPage({
             </Link>
           </aside>
         </div>
+        </ScrollStory>
       </Section>
 
       <CtaBand
