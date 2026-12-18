@@ -4,10 +4,13 @@ import { site, type Locale } from "@/lib/site";
 import { href, isLocale } from "@/i18n/routing";
 import { getDictionary } from "@/i18n/index";
 import { loadCatalogue } from "@/lib/catalogue-source";
-import { Section, Eyebrow, GoldRule, SectionIntro, Stat } from "@/components/layout-primitives";
+import { Section, Eyebrow, SectionIntro, Stat } from "@/components/layout-primitives";
 import { ButtonLink, ArrowRight } from "@/components/ui/button";
 import { BrandPlateLight } from "@/components/ui/brand-visual";
 import { HeroStage } from "@/components/three/hero-stage";
+import { HeroCopy } from "@/components/motion/hero-copy";
+import { ScrollStory } from "@/components/motion/scroll-story";
+import { Counter } from "@/components/motion/counter";
 import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
@@ -45,49 +48,15 @@ export default async function HomePage({
         <HeroStage />
 
         <div className="container-wide relative py-24 sm:py-28">
-          <div className="max-w-3xl">
-            <div className="rise-in flex items-center gap-4">
-              <span className="index-numeral text-content-inverse-muted">01</span>
-              <Eyebrow tone="dark">{dict.home.eyebrow}</Eyebrow>
-            </div>
-
-            <h1 className="rise-in text-display-1 mt-7 max-w-[15ch]" style={{ animationDelay: "90ms" }}>
-              {dict.home.title}
-            </h1>
-
-            <div className="rise-in" style={{ animationDelay: "180ms" }}>
-              <GoldRule className="mt-9" />
-            </div>
-
-            <p
-              className="rise-in text-lead mt-8 max-w-xl text-content-inverse-muted"
-              style={{ animationDelay: "240ms" }}
-            >
-              {dict.home.lead}
-            </p>
-
-            <div
-              className="rise-in mt-11 flex flex-wrap gap-3"
-              style={{ animationDelay: "320ms" }}
-            >
-              <ButtonLink href={href("quote", locale)} variant="accent" size="lg">
-                {dict.home.primaryCta}
-                <ArrowRight />
-              </ButtonLink>
-              <ButtonLink href={href("products", locale)} variant="inverse" size="lg">
-                {dict.home.secondaryCta}
-                <ArrowRight />
-              </ButtonLink>
-            </div>
-
-            <p
-              className="rise-in mt-10 flex items-center gap-3 text-[0.6875rem] tracking-[0.16em] text-content-inverse-muted/80 uppercase"
-              style={{ animationDelay: "400ms" }}
-            >
-              <span aria-hidden="true" className="inline-block h-px w-6 bg-accent/60" />
-              {dict.home.heroFootnote}
-            </p>
-          </div>
+          <HeroCopy
+            index="01"
+            eyebrow={dict.home.eyebrow}
+            title={dict.home.title}
+            lead={dict.home.lead}
+            footnote={dict.home.heroFootnote}
+            primary={{ href: href("quote", locale), label: dict.home.primaryCta }}
+            secondary={{ href: href("products", locale), label: dict.home.secondaryCta }}
+          />
         </div>
 
         {/* Scroll cue */}
@@ -103,9 +72,21 @@ export default async function HomePage({
       {/* ---------------------------------------------------------- proof strip */}
       <section className="border-b border-border bg-surface">
         <dl className="container-page grid gap-8 py-11 sm:grid-cols-3">
-          <Stat tone="light" value={catalogue.length} label={dict.products.categoryLabel} />
-          <Stat tone="light" value={groupCount} label={dict.common.groups} />
-          <Stat tone="light" value={productCount} label={dict.common.products} />
+          <Stat
+            tone="light"
+            value={<Counter value={catalogue.length} />}
+            label={dict.products.categoryLabel}
+          />
+          <Stat
+            tone="light"
+            value={<Counter value={groupCount} />}
+            label={dict.common.groups}
+          />
+          <Stat
+            tone="light"
+            value={<Counter value={productCount} />}
+            label={dict.common.products}
+          />
         </dl>
       </section>
 

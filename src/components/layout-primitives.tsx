@@ -205,7 +205,7 @@ export function Stat({
   label,
   tone = "dark",
 }: {
-  value: string | number;
+  value: ReactNode;
   label: string;
   tone?: "light" | "dark";
 }) {

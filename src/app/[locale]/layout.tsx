@@ -6,6 +6,7 @@ import { getDictionary } from "@/i18n/index";
 import "../globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/structured-data";
 
 export const metadata: Metadata = {
@@ -64,6 +65,7 @@ export default async function LocaleLayout({
         </a>
         <OrganizationJsonLd />
         <WebSiteJsonLd />
+        <ScrollProgress />
         <Nav locale={typedLocale} dict={dict} />
         <main id="main">{children}</main>
         <Footer locale={typedLocale} dict={dict} />
