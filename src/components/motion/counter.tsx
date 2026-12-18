@@ -20,17 +20,20 @@ export function Counter({ value, className }: { value: number; className?: strin
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
-    const start = performance.now();
+    let start = 0;
     const duration = 1200;
 
     const tick = (now: number) => {
+      if (start === 0) {
+        start = now;
+        setDisplay(0);
+      }
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
       setDisplay(Math.round(value * eased));
       if (progress < 1) frame = requestAnimationFrame(tick);
     };
 
-    setDisplay(0);
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [inView, value]);
