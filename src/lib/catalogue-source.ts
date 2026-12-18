@@ -22,6 +22,9 @@ type ProductRow = {
   category_id: string;
   group_id: string;
   name: string;
+  name_en: string | null;
+  description_en: string | null;
+  description_fr: string | null;
   packaging_fr: string | null;
   packaging_en: string | null;
   unit: string | null;
@@ -53,7 +56,9 @@ export async function loadCatalogue(): Promise<readonly ProductCategory[]> {
           ORDER BY g.sort_order, g.name`,
       ),
       db.query<ProductRow>(
-        `SELECT p.id, p.category_id, p.group_id, p.name, p.packaging_fr, p.packaging_en, p.unit
+        `SELECT p.id, p.category_id, p.group_id, p.name, p.name_en,
+                p.description_en, p.description_fr,
+                p.packaging_fr, p.packaging_en, p.unit
            FROM products p
            JOIN product_groups g ON g.id = p.group_id
            JOIN categories c ON c.id = p.category_id
@@ -77,6 +82,9 @@ export async function loadCatalogue(): Promise<readonly ProductCategory[]> {
               const image = images.get(product.id);
               return {
                 name: product.name,
+                ...(product.name_en ? { nameEn: product.name_en } : {}),
+                ...(product.description_en ? { descriptionEn: product.description_en } : {}),
+                ...(product.description_fr ? { descriptionFr: product.description_fr } : {}),
                 ...(product.packaging_fr ? { packaging: product.packaging_fr } : {}),
                 ...(product.packaging_en ? { packagingEn: product.packaging_en } : {}),
                 ...(product.unit ? { unit: product.unit } : {}),

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/lib/site";
 import { href, categoryHref } from "@/i18n/routing";
 import type { Dictionary } from "@/i18n";
-import { packagingLine } from "@/lib/catalogue-query";
+import { packagingLine, productName } from "@/lib/catalogue-query";
 import { flattenCatalogue, loadCatalogue } from "@/lib/catalogue-source";
 import { CatalogueBrowser, type BrowserProduct } from "@/components/catalogue-browser";
 import { PageHeader, Section, SectionIntro, Stat } from "@/components/layout-primitives";
@@ -26,7 +26,8 @@ export async function ProductsPage({ locale, dict }: { locale: Locale; dict: Dic
 
   const browserProducts: BrowserProduct[] = entries.map((entry) => ({
     id: entry.id,
-    name: entry.product.name,
+    name: productName(entry.product, locale),
+    searchTerms: [entry.product.name, entry.product.nameEn].filter(Boolean).join(" "),
     categorySlug: entry.category.slug,
     categoryName: entry.category.name[locale],
     groupName: entry.group.name,
@@ -113,7 +114,7 @@ export async function ProductsPage({ locale, dict }: { locale: Locale; dict: Dic
                         {group.name}
                       </dt>
                       <dd className="text-[0.875rem] text-content-muted">
-                        {group.products.map((product) => product.name).join(" · ")}
+                        {group.products.map((product) => productName(product, locale)).join(" · ")}
                       </dd>
                     </div>
                   ))}

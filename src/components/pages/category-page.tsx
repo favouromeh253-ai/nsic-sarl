@@ -6,7 +6,7 @@ import { PageHeader, Section } from "@/components/layout-primitives";
 import { BrandPlate } from "@/components/ui/brand-visual";
 import { CtaBand } from "@/components/ui/cta-band";
 import { ScrollStory } from "@/components/motion/scroll-story";
-import { packagingLine, slugify } from "@/lib/catalogue-query";
+import { packagingLine, productName, slugify } from "@/lib/catalogue-query";
 import { flattenCatalogue, loadCatalogue } from "@/lib/catalogue-source";
 
 /**
@@ -80,7 +80,9 @@ export async function CategoryPage({
                         href={productHref(locale, category.slug, slugify(product.name))}
                         className="group flex items-baseline justify-between gap-4 py-3.5 text-[0.9375rem] text-content transition-colors hover:text-action"
                       >
-                        <span className="font-display font-medium">{product.name}</span>
+                        <span className="font-display font-medium">
+                          {productName(product, locale)}
+                        </span>
                         <span className="shrink-0 text-[0.75rem] text-content-muted">
                           {line ?? dict.common.notStated}
                         </span>

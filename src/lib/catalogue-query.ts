@@ -9,9 +9,9 @@ import type { Locale } from "@/lib/site";
 /**
  * Read-only helpers over the verified catalogue.
  *
- * The catalogue is the single source of truth: 7 categories, 24 groups,
- * 48 products. Nothing here adds, renames or "corrects" an entry — the only
- * transformation is mapping a product to a stable, URL-safe id.
+ * The catalogue is the single source of truth. Nothing here adds, renames or
+ * "corrects" an entry — the only transformations are mapping a product to a
+ * stable, URL-safe id and selecting the language for display.
  */
 
 export type FlatProduct = {
@@ -89,7 +89,13 @@ export function searchProducts(
   if (!needle) return pool;
 
   return pool.filter((entry) => {
-    const haystack = [entry.product.name, entry.group.name, entry.category.name.fr]
+    const haystack = [
+      entry.product.name,
+      entry.product.nameEn ?? "",
+      entry.group.name,
+      entry.category.name.fr,
+      entry.category.name.en,
+    ]
       .map((part) => slugify(part).replace(/-/g, " "))
       .join(" ");
     return haystack.includes(needle);
@@ -113,4 +119,25 @@ export function packagingLine(product: Product, locale: Locale): string | null {
     locale === "en" ? (product.packagingEn ?? product.packaging) : product.packaging;
   const parts = [packaging, product.unit].filter(Boolean);
   return parts.length ? parts.join(" · ") : null;
+}
+
+/**
+ * Product name in the visitor's language. English uses the client-confirmed
+ * `nameEn` when present and otherwise falls back to the French source name.
+ */
+export function productName(product: Product, locale: Locale): string {
+  return locale === "en" ? (product.nameEn ?? product.name) : product.name;
+}
+
+/**
+ * Client-confirmed description (used for alternative names), in the visitor's
+ * language. Returns null when the source is silent.
+ */
+export function productDescription(product: Product, locale: Locale): string | null {
+  const value =
+    locale === "en"
+      ? product.descriptionEn || product.descriptionFr
+      : product.descriptionFr || product.descriptionEn;
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
 }

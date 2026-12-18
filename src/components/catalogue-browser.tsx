@@ -20,6 +20,8 @@ import { ArrowRight } from "@/components/ui/button";
 export type BrowserProduct = {
   readonly id: string;
   readonly name: string;
+  /** Both language names, so a search finds the product in either locale. */
+  readonly searchTerms?: string;
   readonly categorySlug: string;
   readonly categoryName: string;
   readonly groupName: string;
@@ -63,9 +65,9 @@ export function CatalogueBrowser({
     return products.filter((product) => {
       if (category && product.categorySlug !== category) return false;
       if (!needle) return true;
-      return fold(`${product.name} ${product.groupName} ${product.categoryName}`).includes(
-        needle,
-      );
+      return fold(
+        `${product.name} ${product.searchTerms ?? ""} ${product.groupName} ${product.categoryName}`,
+      ).includes(needle);
     });
   }, [products, query, category]);
 
