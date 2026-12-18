@@ -14,11 +14,23 @@
  *    source, it is omitted rather than guessed.
  * 3. French names are the source text, including the client's own spelling
  *    (e.g. "Acide hydrochlorhydrique"). Corrections need client sign-off.
+ * 4. A later client-confirmed batch (Dec 2026) supplies English names and
+ *    packaging wording for 15 products. Those values live in `nameEn`,
+ *    `packagingEn` and the description fields below; nothing else is inferred.
  */
 
 export type Product = {
-  /** Product name exactly as printed in the catalogue. */
+  /** Product name in French, as printed in the catalogue. */
   readonly name: string;
+  /**
+   * Client-confirmed English product name. Falls back to `name` so an
+   * untranslated entry never shows a blank title.
+   */
+  readonly nameEn?: string;
+  /** Client-confirmed French description / alternative name, when supplied. */
+  readonly descriptionFr?: string;
+  /** Client-confirmed English description / alternative name, when supplied. */
+  readonly descriptionEn?: string;
   /** Packaging form, when the source states it for this row. */
   readonly packaging?: string;
   /**
@@ -60,20 +72,36 @@ export const catalogue: readonly ProductCategory[] = [
         name: "Édulcorants",
         products: [
           { name: "Acesulfame", packaging: "carton", unit: "25 KG" },
-          { name: "Sucralose" },
+          { name: "Sucralose", packaging: "Carton de 25 kg", packagingEn: "25 kg carton" },
         ],
       },
       {
         name: "Acidifiants & régulateurs d'acidité",
         products: [
-          { name: "Acide citrique", packaging: "sac" },
+          {
+            name: "Acide citrique",
+            nameEn: "Citric Acid",
+            packaging: "Sac de 25 kg",
+            packagingEn: "25 kg bag",
+          },
           {
             name: "Acide phosphorique 85 % Food Grade",
-            packaging: "bidon",
-            unit: "35 KG",
+            nameEn: "Phosphoric Acid 85% Food Grade",
+            packaging: "Bidon de 35 kg",
+            packagingEn: "35 kg jerrycan",
           },
-          { name: "Citrate de sodium" },
-          { name: "Bicarbonate de sodium" },
+          {
+            name: "Citrate de soude",
+            nameEn: "Sodium Citrate",
+            packaging: "Sac de 25 kg",
+            packagingEn: "25 kg bag",
+          },
+          {
+            name: "Bicarbonate de soude",
+            nameEn: "Sodium Bicarbonate",
+            packaging: "Sac de 25 kg",
+            packagingEn: "25 kg bag",
+          },
         ],
       },
       {
@@ -85,7 +113,12 @@ export const catalogue: readonly ProductCategory[] = [
             packaging: "Sac de 25 kg et 50 kg",
             packagingEn: "Bag of 25 kg and 50 kg",
           },
-          { name: "Potassium Sorbate", packaging: "carton" },
+          {
+            name: "Sorbate de potassium",
+            nameEn: "Potassium Sorbate",
+            packaging: "Carton de 25 kg",
+            packagingEn: "25 kg carton",
+          },
         ],
       },
       {
@@ -117,12 +150,22 @@ export const catalogue: readonly ProductCategory[] = [
           { name: "Propylène Glycol (PG/MPG)", unit: "230 KG" },
         ],
       },
-      { name: "Tensioactifs", products: [{ name: "Texapon", unit: "170 KG" }] },
+      {
+        name: "Tensioactifs",
+        products: [
+          { name: "Texapon", packaging: "Fût de 170 kg", packagingEn: "170 kg drum" },
+        ],
+      },
       {
         name: "Agents de consistance & émulsifiants",
         products: [
           { name: "Acide stéarique", packaging: "sac" },
-          { name: "Cetostearyl Alcohol 01618" },
+          {
+            name: "Cétostéarylique",
+            nameEn: "Cetostearyl",
+            packaging: "Sac de 25 kg",
+            packagingEn: "25 kg bag",
+          },
         ],
       },
       {
@@ -138,16 +181,40 @@ export const catalogue: readonly ProductCategory[] = [
       {
         name: "Bases & alcalins",
         products: [
-          { name: "Soude caustique perlée" },
-          { name: "Lessive de soude 25 %", unit: "300 KG" },
-          { name: "Lessive de soude 50 %" },
+          {
+            name: "Soude caustique perlée",
+            nameEn: "Caustic Soda Pearls",
+            packaging: "Sac de 25 kg",
+            packagingEn: "25 kg bag",
+          },
+          {
+            name: "Lessive de soude 25 %",
+            nameEn: "Caustic Soda Solution 25%",
+            packaging: "Fût de 300 kg",
+            packagingEn: "300 kg drum",
+          },
+          {
+            name: "Lessive de soude 50 %",
+            nameEn: "Caustic Soda Solution 50%",
+            packaging: "Fût de 300 kg",
+            packagingEn: "300 kg drum",
+          },
           { name: "Carbonate de soude", unit: "25 KG / 50 KG" },
-          { name: "Texapon" },
+          { name: "Texapon", packaging: "Fût de 170 kg", packagingEn: "170 kg drum" },
+          {
+            name: "Soude caustique écaillée",
+            nameEn: "Caustic Soda Flakes",
+            packaging: "Sac de 25 kg",
+            packagingEn: "25 kg bag",
+          },
         ],
       },
       {
         name: "Builders & auxiliaires",
-        products: [{ name: "Silicate 40/42", unit: "285 KG" }, { name: "EDTA" }],
+        products: [
+          { name: "Silicate 40/42", unit: "285 KG" },
+          { name: "EDTA", packaging: "Carton de 25 kg", packagingEn: "25 kg carton" },
+        ],
       },
       {
         name: "Agents de formulation",
@@ -172,12 +239,25 @@ export const catalogue: readonly ProductCategory[] = [
         products: [
           { name: "Hypochlorite de calcium 70 %", unit: "45 KG" },
           { name: "Hypochlorite de sodium", unit: "24 KG" },
-          { name: "Peroxyde d'hydrogène 50 %", unit: "30 KG / 40 ET" },
+          {
+            name: "Peroxyde d'hydrogène 50 %",
+            nameEn: "Hydrogen Peroxide 50%",
+            packaging: "Bidon de 30 kg, 40 kg et 65 kg",
+            packagingEn: "30 kg, 40 kg and 65 kg jerrycan",
+          },
         ],
       },
       {
         name: "Correction du pH",
-        products: [{ name: "Soude caustique perlée" }],
+        products: [
+          { name: "Soude caustique perlée", nameEn: "Caustic Soda Pearls" },
+          {
+            name: "Soude caustique écaillée",
+            nameEn: "Caustic Soda Flakes",
+            packaging: "Sac de 25 kg",
+            packagingEn: "25 kg bag",
+          },
+        ],
       },
     ],
   },
@@ -198,18 +278,42 @@ export const catalogue: readonly ProductCategory[] = [
       {
         name: "Acides",
         products: [
-          { name: "Acide acétique glacial" },
+          {
+            name: "Acide acétique glacial",
+            nameEn: "Glacial Acetic Acid",
+            packaging: "Bidon de 30 kg ou 40 kg",
+            packagingEn: "30 kg or 40 kg jerrycan",
+          },
           { name: "Acide hydrochlorhydrique", unit: "265 KG" },
-          { name: "Acide phosphorique 85 %" },
+          {
+            name: "Acide phosphorique 85 %",
+            nameEn: "Phosphoric Acid 85%",
+            packaging: "Bidon de 35 kg",
+            packagingEn: "35 kg jerrycan",
+          },
           { name: "Acide ascorbic food grade" },
         ],
       },
       {
         name: "Solvants",
         products: [
-          { name: "Alcool 96°" },
-          { name: "Éthanol", unit: "200 KG" },
-          { name: "Alcool à brûler" },
+          {
+            name: "Éthanol (96%)",
+            nameEn: "Ethanol (96%)",
+            descriptionFr: "Également appelé Alcool 96 %.",
+            descriptionEn: "Also known as Alcohol 96%.",
+            packaging: "Fût de 200 kg",
+            packagingEn: "200 kg drum",
+          },
+          {
+            name: "Alcool à brûler",
+            nameEn: "Burning Alcohol",
+            packaging: "Fût de 200 kg",
+            packagingEn: "200 kg drum",
+          },
+          // The client flagged "Méthanol" as an unverified alternative name for
+          // burning alcohol: it is deliberately NOT published here. The
+          // standalone "Méthanol" row below comes from the original catalogue.
           { name: "Méthanol" },
         ],
       },
@@ -219,7 +323,14 @@ export const catalogue: readonly ProductCategory[] = [
       },
       {
         name: "Oxydants",
-        products: [{ name: "Peroxyde d'hydrogène 50 %" }],
+        products: [
+          {
+            name: "Peroxyde d'hydrogène 50 %",
+            nameEn: "Hydrogen Peroxide 50%",
+            packaging: "Bidon de 30 kg, 40 kg et 65 kg",
+            packagingEn: "30 kg, 40 kg and 65 kg jerrycan",
+          },
+        ],
       },
       {
         name: "Produits divers",
